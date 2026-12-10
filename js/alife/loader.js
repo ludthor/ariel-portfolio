@@ -10,30 +10,32 @@ const sims = [
   { load: () => import('./cellular-automata.js'), labelKey: 'gameOfLife', fallbackName: 'game of life' },
 ];
 
+const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const canvas = document.getElementById('alife-bg');
+const label = document.getElementById('alife-label');
+const note = document.querySelector('.hero-art-note');
+const sim = sims[Math.floor(Math.random() * sims.length)];
 let activeSim = null;
 
-async function start() {
-  // Respect reduced motion
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  const canvas = document.getElementById('alife-bg');
+async function syncMotion() {
   if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-
-  // Random selection
-  const index = Math.floor(Math.random() * sims.length);
-  const sim = sims[index];
-  const mod = await sim.load();
-  activeSim = mod;
-  mod.init(canvas, ctx);
-
-  // Show simulation label
-  const label = document.getElementById('alife-label');
-  if (label) {
-    const prefix = label.dataset.running || 'running:';
-    const name = label.dataset[sim.labelKey] || sim.fallbackName;
-    label.textContent = `${prefix} ${name}`;
+  if (motion.matches) {
+    activeSim?.destroy();
+    activeSim = null;
+    label.textContent = '';
+    note.textContent = '';
+    return;
   }
+
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const mod = await sim.load();
+  if (motion.matches || activeSim) return;
+  mod.init(canvas, ctx);
+  activeSim = mod;
+  label.textContent = `${label.dataset.running} ${label.dataset[sim.labelKey] || sim.fallbackName}`;
+  note.textContent = sim.labelKey === 'gameOfLife' ? note.dataset.draw : note.dataset.move;
 }
 
-start();
+motion.addEventListener('change', syncMotion);
+syncMotion();

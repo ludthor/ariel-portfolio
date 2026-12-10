@@ -71,7 +71,7 @@
         <canvas id="alife-bg"></canvas>
         <div class="hero-art-frame"></div>
         <span id="alife-label" data-running="en execució:" data-boids="estol de boids" data-reaction-diffusion="reacció–difusió" data-game-of-life="joc de la vida"></span>
-        <span class="hero-art-note">Mou el punter. El sistema respon.</span>
+        <span class="hero-art-note" data-move="Mou el punter. El sistema respon." data-draw="Prem i arrossega per afegir cèl·lules."></span>
       </div>
     </section>
 
@@ -112,7 +112,7 @@
             <h3>AnniQ — Plataforma AutoML</h3>
           </div>
           <div class="case-study-copy">
-            <p>Vaig dissenyar la primera versió d’una plataforma al núvol que permetia a equips no tècnics crear pipelines d’aprenentatge automàtic —des de la ingesta de dades fins al desplegament de models— sense escriure codi.</p>
+            <p>Vaig dissenyar el flux de treball d’AnniQ per comparar models de predicció de manera automàtica. Un equip de comerç al detall podia carregar les seves dades històriques i demanar una previsió sense escriure codi. Tant l’informe detallat com el tauler de resultats mostraven les estimacions i el seu grau d’incertesa.</p>
             <dl class="case-study-facts">
               <div><dt>Rol</dt><dd>Arquitecte i líder tècnic</dd></div>
               <div><dt>Enfocament</dt><dd>Fluxos de treball d’ML d’extrem a extrem</dd></div>
@@ -128,8 +128,8 @@
             <h3>Inspecció de canonades submarines</h3>
           </div>
           <div class="case-study-copy">
-            <p>Un sistema de visió per computador en temps real que utilitza xarxes neuronals convolucionals per detectar anomalies en vídeos de canonades submarines.</p>
-            <p class="outcome"><span aria-hidden="true">★</span> Primer lloc · Innovate 2019</p>
+            <p>El nostre equip va desenvolupar un sistema per detectar anomalies en temps real en vídeos d’inspecció de canonades submarines. Vaig etiquetar exemples a mà, vaig provar i avaluar l’arquitectura de la xarxa neuronal en diverses iteracions i vaig participar en la integració del detector d’objectes YOLO.</p>
+            <p class="outcome"><span aria-hidden="true">★</span> El nostre equip va obtenir el primer lloc · Innovate 2019</p>
           </div>
         </article>
 
@@ -175,7 +175,11 @@
 
         <div class="research-focus" aria-label="Enfocament actual de recerca">
           <p class="research-focus-label">Pregunta actual</p>
-          <blockquote>Què poden aprendre les institucions de les dades educatives, i què no ens poden dir aquestes dades?</blockquote>
+          <div>
+            <blockquote>Què poden aprendre les institucions de les dades educatives, i què no ens poden dir aquestes dades?</blockquote>
+            <p class="research-finding">Vam estudiar els registres d’activitat de 75 cursos universitaris. Quan vam canviar els cursos inclosos en l’anàlisi, les agrupacions de cursos similars van variar més que els patrons generals de les dades.</p>
+            <a class="text-link" href="https://ceur-ws.org/Vol-4235/paper7.pdf" target="_blank" rel="noopener noreferrer">Llegeix l’article de LASI Spain 2026 (PDF) <span aria-hidden="true">↗</span></a>
+          </div>
           <div class="tag-list">
             <span>Analítica institucional</span>
             <span>Disseny de l’aprenentatge</span>
@@ -459,7 +463,7 @@
     </section>
   </main>
 
-  <script type="module" src="/js/alife/loader.js?v=i18n-20260901-5"></script>
-  <script type="module" src="/js/main.js?v=i18n-20260901-5"></script>
+  <script type="module" src="/js/alife/loader.js?v=20261210-1"></script>
+  <script type="module" src="/js/main.js?v=20261210-1"></script>
 </body>
 </html>

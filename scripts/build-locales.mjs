@@ -47,6 +47,7 @@ const locales = {
       ['Postdoctoral Researcher · Universitat Pompeu Fabra · Barcelona', 'Investigador posdoctoral · Universitat Pompeu Fabra · Barcelona'],
       ['data-running="running:" data-boids="boids flocking" data-reaction-diffusion="reaction–diffusion" data-game-of-life="game of life"', 'data-running="ejecutando:" data-boids="simulación de boids" data-reaction-diffusion="reacción–difusión" data-game-of-life="juego de la vida"'],
       ['Move the pointer. The system responds.', 'Mueve el puntero. El sistema responde.'],
+      ['Press and drag to add cells.', 'Pulsa y arrastra para añadir células.'],
       ['aria-label="Areas of practice"', 'aria-label="Áreas de práctica"'],
       ['<h2>Research</h2>', '<h2>Investigar</h2>'],
       ['Course design, student engagement, workload, and academic outcomes.', 'Diseño de cursos, participación estudiantil, carga de trabajo y resultados académicos.'],
@@ -59,14 +60,14 @@ const locales = {
       ['A selection from more than eight years in software engineering, data architecture, machine learning, and applied research.', 'Una selección de más de ocho años de trabajo en ingeniería de software, arquitectura de datos, aprendizaje automático e investigación aplicada.'],
       ['Product architecture · Grupo Bernier', 'Arquitectura de producto · Grupo Bernier'],
       ['AnniQ — AutoML platform', 'AnniQ — Plataforma AutoML'],
-      ['I designed the first version of a cloud platform that allowed non-technical teams to build machine-learning pipelines—from data ingestion to model deployment—without writing code.', 'Diseñé la primera versión de una plataforma en la nube que permitía a equipos no técnicos crear pipelines de aprendizaje automático —desde la ingesta de datos hasta el despliegue de modelos— sin escribir código.'],
+      ['I designed AnniQ’s automated workflow for comparing forecasting models. A retail team could upload its historical data and request a forecast without writing code. A detailed report and dashboard showed the estimates and how much uncertainty surrounded them.', 'Diseñé el flujo de trabajo de AnniQ para comparar modelos de predicción de forma automática. Un equipo de comercio minorista podía cargar sus datos históricos y solicitar una previsión sin escribir código. Tanto el informe detallado como el panel de resultados mostraban las estimaciones y su grado de incertidumbre.'],
       ['<dt>Role</dt><dd>Architect &amp; Tech Lead</dd>', '<dt>Rol</dt><dd>Arquitecto y líder técnico</dd>'],
       ['<dt>Focus</dt><dd>End-to-end ML workflows</dd>', '<dt>Enfoque</dt><dd>Flujos de trabajo de ML de principio a fin</dd>'],
       ['<dt>Stack</dt>', '<dt>Tecnologías</dt>'],
       ['Computer vision · Ecopetrol', 'Visión por computador · Ecopetrol'],
       ['Submarine pipeline inspection', 'Inspección de tuberías submarinas'],
-      ['A real-time computer-vision system using convolutional neural networks to detect anomalies in submarine pipeline video.', 'Un sistema de visión por computador en tiempo real que utiliza redes neuronales convolucionales para detectar anomalías en vídeos de tuberías submarinas.'],
-      ['1st place · Innovate 2019', 'Primer lugar · Innovate 2019'],
+      ['Our team built a system to detect anomalies in underwater pipeline footage in real time. I labeled examples by hand, tested and evaluated the neural network architecture over several iterations, and helped integrate the YOLO object detector.', 'Nuestro equipo desarrolló un sistema para detectar anomalías en tiempo real en vídeos de inspección de tuberías submarinas. Etiqueté ejemplos a mano, probé y evalué la arquitectura de la red neuronal en varias iteraciones y participé en la integración del detector de objetos YOLO.'],
+      ['Our team won first place · Innovate 2019', 'Nuestro equipo obtuvo el primer lugar · Innovate 2019'],
       ['Data architecture · DataKnow', 'Arquitectura de datos · DataKnow'],
       ['Cloud data architectures', 'Arquitecturas de datos en la nube'],
       ['At DataKnow, I designed analytics and forecasting architectures on AWS and Azure, covering ETL, data modeling, deployment, and maintenance.', 'En DataKnow diseñé arquitecturas de analítica y predicción en AWS y Azure, desde ETL y modelado de datos hasta despliegue y mantenimiento.'],
@@ -81,6 +82,8 @@ const locales = {
       ['aria-label="Current research focus"', 'aria-label="Enfoque de investigación actual"'],
       ['<p class="research-focus-label">Current question</p>', '<p class="research-focus-label">Pregunta actual</p>'],
       ['What can institutions learn from educational data—and what can the data not tell us?', '¿Qué pueden aprender las instituciones de los datos educativos y qué no pueden decirnos esos datos?'],
+      ['We studied activity records from 75 university courses. When we changed which courses we included, the groups of similar courses shifted more than the broad patterns in the data.', 'Estudiamos los registros de actividad de 75 cursos universitarios. Al cambiar los cursos incluidos en el análisis, las agrupaciones de cursos similares variaron más que los patrones generales de los datos.'],
+      ['Read the LASI Spain 2026 paper (PDF)', 'Leer el artículo de LASI Spain 2026 (PDF)'],
       ['<span>Institutional Analytics</span>', '<span>Analítica institucional</span>'],
       ['<span>Learning Design</span>', '<span>Diseño del aprendizaje</span>'],
       ['<span>Learning Analytics</span>', '<span>Analítica del aprendizaje</span>'],
@@ -178,6 +181,7 @@ const locales = {
       ['Postdoctoral Researcher · Universitat Pompeu Fabra · Barcelona', 'Investigador postdoctoral · Universitat Pompeu Fabra · Barcelona'],
       ['data-running="running:" data-boids="boids flocking" data-reaction-diffusion="reaction–diffusion" data-game-of-life="game of life"', 'data-running="en execució:" data-boids="estol de boids" data-reaction-diffusion="reacció–difusió" data-game-of-life="joc de la vida"'],
       ['Move the pointer. The system responds.', 'Mou el punter. El sistema respon.'],
+      ['Press and drag to add cells.', 'Prem i arrossega per afegir cèl·lules.'],
       ['aria-label="Areas of practice"', 'aria-label="Àmbits de pràctica"'],
       ['<h2>Research</h2>', '<h2>Investigar</h2>'],
       ['Course design, student engagement, workload, and academic outcomes.', 'Disseny de cursos, participació de l’estudiantat, càrrega de treball i resultats acadèmics.'],
@@ -190,14 +194,14 @@ const locales = {
       ['A selection from more than eight years in software engineering, data architecture, machine learning, and applied research.', 'Una selecció de més de vuit anys de treball en enginyeria del programari, arquitectura de dades, aprenentatge automàtic i recerca aplicada.'],
       ['Product architecture · Grupo Bernier', 'Arquitectura de producte · Grupo Bernier'],
       ['AnniQ — AutoML platform', 'AnniQ — Plataforma AutoML'],
-      ['I designed the first version of a cloud platform that allowed non-technical teams to build machine-learning pipelines—from data ingestion to model deployment—without writing code.', 'Vaig dissenyar la primera versió d’una plataforma al núvol que permetia a equips no tècnics crear pipelines d’aprenentatge automàtic —des de la ingesta de dades fins al desplegament de models— sense escriure codi.'],
+      ['I designed AnniQ’s automated workflow for comparing forecasting models. A retail team could upload its historical data and request a forecast without writing code. A detailed report and dashboard showed the estimates and how much uncertainty surrounded them.', 'Vaig dissenyar el flux de treball d’AnniQ per comparar models de predicció de manera automàtica. Un equip de comerç al detall podia carregar les seves dades històriques i demanar una previsió sense escriure codi. Tant l’informe detallat com el tauler de resultats mostraven les estimacions i el seu grau d’incertesa.'],
       ['<dt>Role</dt><dd>Architect &amp; Tech Lead</dd>', '<dt>Rol</dt><dd>Arquitecte i líder tècnic</dd>'],
       ['<dt>Focus</dt><dd>End-to-end ML workflows</dd>', '<dt>Enfocament</dt><dd>Fluxos de treball d’ML d’extrem a extrem</dd>'],
       ['<dt>Stack</dt>', '<dt>Tecnologies</dt>'],
       ['Computer vision · Ecopetrol', 'Visió per computador · Ecopetrol'],
       ['Submarine pipeline inspection', 'Inspecció de canonades submarines'],
-      ['A real-time computer-vision system using convolutional neural networks to detect anomalies in submarine pipeline video.', 'Un sistema de visió per computador en temps real que utilitza xarxes neuronals convolucionals per detectar anomalies en vídeos de canonades submarines.'],
-      ['1st place · Innovate 2019', 'Primer lloc · Innovate 2019'],
+      ['Our team built a system to detect anomalies in underwater pipeline footage in real time. I labeled examples by hand, tested and evaluated the neural network architecture over several iterations, and helped integrate the YOLO object detector.', 'El nostre equip va desenvolupar un sistema per detectar anomalies en temps real en vídeos d’inspecció de canonades submarines. Vaig etiquetar exemples a mà, vaig provar i avaluar l’arquitectura de la xarxa neuronal en diverses iteracions i vaig participar en la integració del detector d’objectes YOLO.'],
+      ['Our team won first place · Innovate 2019', 'El nostre equip va obtenir el primer lloc · Innovate 2019'],
       ['Data architecture · DataKnow', 'Arquitectura de dades · DataKnow'],
       ['Cloud data architectures', 'Arquitectures de dades al núvol'],
       ['At DataKnow, I designed analytics and forecasting architectures on AWS and Azure, covering ETL, data modeling, deployment, and maintenance.', 'A DataKnow vaig dissenyar arquitectures d’analítica i predicció a AWS i Azure, des d’ETL i modelatge de dades fins a desplegament i manteniment.'],
@@ -212,6 +216,8 @@ const locales = {
       ['aria-label="Current research focus"', 'aria-label="Enfocament actual de recerca"'],
       ['<p class="research-focus-label">Current question</p>', '<p class="research-focus-label">Pregunta actual</p>'],
       ['What can institutions learn from educational data—and what can the data not tell us?', 'Què poden aprendre les institucions de les dades educatives, i què no ens poden dir aquestes dades?'],
+      ['We studied activity records from 75 university courses. When we changed which courses we included, the groups of similar courses shifted more than the broad patterns in the data.', 'Vam estudiar els registres d’activitat de 75 cursos universitaris. Quan vam canviar els cursos inclosos en l’anàlisi, les agrupacions de cursos similars van variar més que els patrons generals de les dades.'],
+      ['Read the LASI Spain 2026 paper (PDF)', 'Llegeix l’article de LASI Spain 2026 (PDF)'],
       ['<span>Institutional Analytics</span>', '<span>Analítica institucional</span>'],
       ['<span>Learning Design</span>', '<span>Disseny de l’aprenentatge</span>'],
       ['<span>Learning Analytics</span>', '<span>Analítica de l’aprenentatge</span>'],
@@ -354,8 +360,8 @@ async function build() {
     }
 
     output = replaceRequired(output, 'href="css/style.css?v=i18n-20260902-1"', 'href="/css/style.css?v=i18n-20260902-1"', locale);
-    output = replaceRequired(output, 'src="js/alife/loader.js?v=i18n-20260901-5"', 'src="/js/alife/loader.js?v=i18n-20260901-5"', locale);
-    output = replaceRequired(output, 'src="js/main.js?v=i18n-20260901-5"', 'src="/js/main.js?v=i18n-20260901-5"', locale);
+    output = replaceRequired(output, 'src="js/alife/loader.js?v=20261210-1"', 'src="/js/alife/loader.js?v=20261210-1"', locale);
+    output = replaceRequired(output, 'src="js/main.js?v=20261210-1"', 'src="/js/main.js?v=20261210-1"', locale);
 
     const outputDirectory = join(sourceDirectory, locale);
     await mkdir(outputDirectory, { recursive: true });

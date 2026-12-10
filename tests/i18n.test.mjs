@@ -147,7 +147,7 @@ test('the retired hero statement is absent from deployable pages', () => {
 test('localized pages use shared root assets', () => {
   for (const locale of ['es', 'ca']) {
     assert.ok(pages[locale].includes('href="/css/style.css?v=i18n-20260902-1"'));
-    assert.ok(pages[locale].includes('src="/js/alife/loader.js?v=i18n-20260901-5"'));
-    assert.ok(pages[locale].includes('src="/js/main.js?v=i18n-20260901-5"'));
+    assert.ok(pages[locale].includes('src="/js/alife/loader.js?v=20261210-1"'));
+    assert.ok(pages[locale].includes('src="/js/main.js?v=20261210-1"'));
   }
 });

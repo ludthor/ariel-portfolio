@@ -36,6 +36,7 @@ function setNav(open) {
     window.clearTimeout(sectionHistoryTimer);
     setLanguageLinkTargets(window.location.hash || activeSectionTarget);
   }
+  document.querySelector('main').inert = open;
   navToggle.setAttribute('aria-expanded', String(open));
   nav.classList.toggle('is-open', open);
   document.body.classList.toggle('nav-open', open);
@@ -75,7 +76,15 @@ languageLinks.forEach((link) => {
 });
 
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && navToggle?.getAttribute('aria-expanded') === 'true') {
+  if (navToggle?.getAttribute('aria-expanded') !== 'true') return;
+  const lastLink = languageLinks.at(-1);
+  if (event.key === 'Tab' && !event.shiftKey && document.activeElement === lastLink) {
+    event.preventDefault();
+    navToggle.focus();
+  } else if (event.key === 'Tab' && event.shiftKey && document.activeElement === navToggle) {
+    event.preventDefault();
+    lastLink.focus();
+  } else if (event.key === 'Escape') {
     setNav(false);
     navToggle.focus();
   }

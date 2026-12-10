@@ -623,6 +623,15 @@ section[id] {
   line-height: 1.05;
 }
 
+.research-finding {
+  max-width: 62ch;
+  margin: 1.25rem 0 0;
+}
+
+.research-focus .text-link {
+  color: inherit;
+}
+
 .research-focus .tag-list {
   grid-column: 2;
 }
