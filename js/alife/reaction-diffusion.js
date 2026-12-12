@@ -187,8 +187,18 @@ export function init(c, context) {
   raf = requestAnimationFrame(draw);
 }
 
-export function destroy() {
+export function pause() {
   cancelAnimationFrame(raf);
+  canvas.style.pointerEvents = 'none';
+}
+
+export function resume() {
+  canvas.style.pointerEvents = 'auto';
+  raf = requestAnimationFrame(draw);
+}
+
+export function destroy() {
+  pause();
   canvas.removeEventListener('pointermove', onPointer);
   canvas.removeEventListener('pointerleave', onPointerLeave);
   window.removeEventListener('resize', onResize);

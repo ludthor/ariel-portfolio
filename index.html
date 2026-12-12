@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ariel Ortiz Beltrán — Researcher, Engineer &amp; Educator</title>
-  <meta name="description" content="Researcher in institutional analytics and learning design, with experience in data architecture, machine learning, and higher education.">
+  <title>Ariel Ortiz Beltrán — Senior AI &amp; Machine Learning Engineer</title>
+  <meta name="description" content="Senior AI and machine learning engineer with experience in predictive modeling, generative AI, cloud architecture, and applied research.">
   <meta name="theme-color" content="#F5F7F1">
   <link rel="canonical" href="https://portfolio.ludthor.es/">
   <link rel="alternate" hreflang="en" href="https://portfolio.ludthor.es/">
@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=Space+Grotesk:wght@400;500;600&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=i18n-20260902-1">
+  <link rel="stylesheet" href="css/style.css?v=20261210-2">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
@@ -39,6 +39,7 @@
 
     <nav id="main-nav" class="nav" aria-label="Main navigation">
       <a href="#work" class="nav-link">Work</a>
+      <a href="#experience" class="nav-link">Experience</a>
       <a href="#research" class="nav-link">Research</a>
       <a href="#about" class="nav-link">About</a>
       <a href="#teaching" class="nav-link">Teaching</a>
@@ -54,59 +55,117 @@
   <main id="main">
     <section id="hero" class="hero section-shell" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow">Institutional analytics · Learning design · Human-centered technology</p>
+        <p class="eyebrow">Applied AI · Software architecture</p>
         <h1 id="hero-title">
           <span class="hero-name">Ariel Ortiz Beltrán, Ph.D.</span>
-          <span class="hero-statement">Make sense of data.<br>Care for what makes us human.</span>
+          <span class="hero-statement">Senior AI &amp; Machine Learning Engineer</span>
         </h1>
-        <p class="hero-intro">I study how learning environments shape student experience, and I build data and machine-learning systems that make complex decisions easier.</p>
+        <p class="hero-motto">Make sense of data.<br>Care for what makes us human.</p>
+        <p class="hero-intro">I design, build and evaluate AI systems, from predictive models and cloud ML pipelines to LLM applications and agentic workflows.</p>
         <div class="hero-actions">
-          <a href="#work" class="button button--primary">View projects</a>
+          <a href="#work" class="button button--primary">Explore AI work</a>
+          <a href="https://github.com/ludthor" class="button button--outline" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
           <a href="mailto:gnulion@gmail.com" class="text-link">Email me <span aria-hidden="true">↗</span></a>
         </div>
+        <dl class="hero-metrics">
+          <div><dt><span>13</span></dt><dd>Years in software engineering</dd></div>
+          <div><dt><span>7</span></dt><dd>Years in applied ML</dd></div>
+          <div><dt><span>Ph.D.</span></dt><dd>Information &amp; communication technologies</dd></div>
+        </dl>
         <p class="hero-affiliation">Postdoctoral Researcher · Universitat Pompeu Fabra · Barcelona</p>
       </div>
 
-      <div class="hero-art" aria-hidden="true">
-        <canvas id="alife-bg"></canvas>
-        <div class="hero-art-frame"></div>
-        <span id="alife-label" data-running="running:" data-boids="boids flocking" data-reaction-diffusion="reaction–diffusion" data-game-of-life="game of life"></span>
-        <span class="hero-art-note" data-move="Move the pointer. The system responds." data-draw="Press and drag to add cells."></span>
-      </div>
-    </section>
-
-    <section class="principles" aria-label="Areas of practice">
-      <div class="section-shell principles-grid">
-        <article>
-          <span class="index">01</span>
-          <h2>Research</h2>
-          <p>Course design, student engagement, workload, and academic outcomes.</p>
-        </article>
-        <article>
-          <span class="index">02</span>
-          <h2>Build</h2>
-          <p>Data platforms, machine-learning systems, and visual tools.</p>
-        </article>
-        <article>
-          <span class="index">03</span>
-          <h2>Serve</h2>
-          <p>Teaching, community work, and technology centered on the people who use it.</p>
-        </article>
-      </div>
+      <figure class="hero-art" aria-labelledby="alife-title">
+        <div class="alife-header">
+          <div>
+            <h2 id="alife-title">Living systems</h2>
+            <p>Explore three systems that evolve from simple local rules.</p>
+          </div>
+          <button id="alife-toggle" class="alife-toggle" type="button" data-pause="Pause" data-play="Play" aria-controls="alife-bg">Play</button>
+        </div>
+        <div class="alife-field">
+          <canvas id="alife-bg" aria-hidden="true"></canvas>
+          <div class="hero-art-frame" aria-hidden="true"></div>
+        </div>
+        <figcaption class="alife-caption">
+          <div class="alife-controls">
+            <label for="alife-select">Simulation</label>
+            <select id="alife-select">
+              <option value="boids">Boids flocking</option>
+              <option value="reactionDiffusion">Reaction–diffusion</option>
+              <option value="gameOfLife">Game of Life</option>
+            </select>
+          </div>
+          <span id="alife-label" role="status" data-running="running:" data-boids="boids flocking" data-reaction-diffusion="reaction–diffusion" data-game-of-life="game of life" data-paused="Paused" data-loading="Loading…" data-unavailable="The simulation could not start. Try again."></span>
+          <p class="hero-art-note" data-move="Move the pointer. The system responds." data-draw="Press and drag to add cells." data-ready="Choose a simulation and press Play.">Choose a simulation and press Play.</p>
+        </figcaption>
+      </figure>
     </section>
 
     <section id="work" class="section section-shell">
       <header class="section-heading">
         <div>
           <p class="section-kicker">01 / Work</p>
-          <h2>Selected projects</h2>
+          <h2>Selected AI work</h2>
         </div>
-        <p>A selection from more than eight years in software engineering, data architecture, machine learning, and applied research.</p>
+        <p>Commercial systems, independent engineering projects and applied research across the ML lifecycle.</p>
       </header>
 
+      <div class="featured-work">
+        <article class="featured-case featured-case--primary">
+          <div class="featured-copy">
+            <p class="case-study-meta">House Edge · Lead ML Engineer · 2025–26 · Contract</p>
+            <h3>Bayesian marketing mix and GenAI recommendations</h3>
+            <p>I designed and deployed a marketing mix modeling pipeline on AWS. Weekly Bayesian inference informed budget optimization, and a LangGraph workflow turned model results into recommendations for client teams.</p>
+            <p>I also owned sampling optimization, monitoring, structured logging and end-to-end tests.</p>
+            <div class="tag-list" aria-label="Technologies">
+              <span>PyMC</span><span>NumPyro / JAX</span><span>AWS</span><span>LangGraph</span>
+            </div>
+          </div>
+          <div class="workflow-panel">
+            <h4>System workflow</h4>
+            <ol class="workflow">
+              <li><strong>Historical marketing data</strong></li>
+              <li><strong>Bayesian inference</strong><span>PyMC · NumPyro</span></li>
+              <li><strong>Budget optimization</strong></li>
+              <li><strong>LLM-assisted recommendations</strong><span>LangGraph · OpenAI API</span></li>
+            </ol>
+          </div>
+        </article>
+        <article class="featured-case">
+          <p class="case-study-meta">Independent project · 2025–26</p>
+          <h3>Multi-tenant agentic RAG</h3>
+          <p>A FastAPI and LangGraph prototype combining hybrid retrieval, tool use, tenant-scoped access and telemetry. I am refining its evaluation and testing.</p>
+          <div class="tag-list" aria-label="Technologies"><span>FastAPI</span><span>LangGraph</span><span>BM25 + RRF</span></div>
+          <a class="text-link" href="https://github.com/ludthor/AgenticRAG" target="_blank" rel="noopener noreferrer">View source code <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="featured-case">
+          <p class="case-study-meta">Switch AI · Client project</p>
+          <h3>Conversational AI over WhatsApp</h3>
+          <p>I designed a Spanish-language assistant for a public-sector client using retrieval-augmented generation, a vector database and a WhatsApp integration.</p>
+          <div class="tag-list" aria-label="Technologies"><span>Node.js</span><span>Firebase</span><span>RAG</span></div>
+        </article>
+      </div>
+
+      <div class="project-group">
+        <h3 class="project-group-title">Open-source tools &amp; experiments</h3>
+        <div class="tool-projects">
+          <article>
+            <h4>ML Design Studio</h4>
+            <p>An interactive workspace for designing, reviewing and exporting machine-learning project blueprints.</p>
+            <a class="text-link" href="https://github.com/ludthor/ml-design-studio" target="_blank" rel="noopener noreferrer">View source code <span aria-hidden="true">↗</span></a>
+          </article>
+          <article>
+            <h4>Science Tutor LoRA</h4>
+            <p>An ongoing experiment in LoRA adaptation of a small language model for science questions. Data audit and baseline preparation are in progress.</p>
+            <a class="text-link" href="https://github.com/ludthor/science-tutor-lora" target="_blank" rel="noopener noreferrer">View source code <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </div>
+
+      <h3 class="project-group-title earlier-title">Earlier ML and data projects</h3>
       <div class="case-studies">
         <article class="case-study">
-          <p class="case-study-index" aria-hidden="true">01</p>
           <div class="case-study-heading">
             <p class="case-study-meta">Product architecture · Grupo Bernier</p>
             <h3>AnniQ — AutoML platform</h3>
@@ -122,7 +181,6 @@
         </article>
 
         <article class="case-study">
-          <p class="case-study-index" aria-hidden="true">02</p>
           <div class="case-study-heading">
             <p class="case-study-meta">Computer vision · Ecopetrol</p>
             <h3>Submarine pipeline inspection</h3>
@@ -134,7 +192,16 @@
         </article>
 
         <article class="case-study">
-          <p class="case-study-index" aria-hidden="true">03</p>
+          <div class="case-study-heading">
+            <p class="case-study-meta">ML product architecture · DataKnow</p>
+            <h3>DAKI — AutoML experimentation platform</h3>
+          </div>
+          <div class="case-study-copy">
+            <p>I designed the architecture of DAKI and built its first production version end to end, including a Python web application and machine-learning models.</p>
+          </div>
+        </article>
+
+        <article class="case-study">
           <div class="case-study-heading">
             <p class="case-study-meta">Data architecture · DataKnow</p>
             <h3>Cloud data architectures</h3>
@@ -148,7 +215,6 @@
         </article>
 
         <article class="case-study">
-          <p class="case-study-index" aria-hidden="true">04</p>
           <div class="case-study-heading">
             <p class="case-study-meta">Guest analytics · Movich Hotels</p>
             <h3>Guest analytics for Movich Hotels</h3>
@@ -160,18 +226,87 @@
       </div>
     </section>
 
+    <section class="principles" aria-label="Technical capabilities">
+      <div class="section-shell principles-grid">
+        <article>
+          <h2>Applied ML</h2>
+          <p>Forecasting, Bayesian modeling, computer vision and model evaluation.</p>
+        </article>
+        <article>
+          <h2>Generative AI</h2>
+          <p>LLM applications, hybrid retrieval, tools, agents and evaluation.</p>
+        </article>
+        <article>
+          <h2>Systems engineering</h2>
+          <p>Cloud architecture, data pipelines, APIs, deployment and operational reliability.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience" class="section section-shell">
+      <header class="section-heading">
+        <div><p class="section-kicker">02 / Experience</p><h2>Professional experience</h2></div>
+        <p>My work spans industry and university research, with experience leading technical decisions and building systems for real users.</p>
+      </header>
+      <ol class="experience-list">
+          <li>
+            <span class="experience-date">2021–present</span>
+            <div><p class="experience-company">Universitat Pompeu Fabra · TIDE</p><h3>Postdoctoral researcher &amp; applied data scientist</h3></div>
+            <p>Doctoral research (2021–25), then postdoctoral research from November 2025.</p>
+          </li>
+          <li>
+            <span class="experience-date">2022–present</span>
+            <div><p class="experience-company">LEA Comunicaciones</p><h3>Chief Technology Officer (part-time)</h3></div>
+            <p>Technical architecture and product direction for a gamified reading application with AI features.</p>
+          </li>
+          <li>
+            <span class="experience-date">Nov 2025 – Feb 2026</span>
+            <div><p class="experience-company">House Edge</p><h3>Lead Machine Learning Engineer (contract)</h3></div>
+            <p>Bayesian marketing mix modeling and ML/GenAI deployment on AWS.</p>
+          </li>
+          <li>
+            <span class="experience-date">2019–2024</span>
+            <div><p class="experience-company">Switch AI</p><h3>Technology lead &amp; applied AI developer (part-time)</h3></div>
+            <p>Conversational AI, computer vision and environmental monitoring products.</p>
+          </li>
+          <li>
+            <span class="experience-date">2020–2021</span>
+            <div><p class="experience-company">DataKnow</p><h3>Senior Machine Learning Engineer</h3></div>
+            <p>AutoML experimentation, demand forecasting and cloud data architecture.</p>
+          </li>
+          <li>
+            <span class="experience-date">2019–2020</span>
+            <div><p class="experience-company">Grupo Bernier</p><h3>Analytics &amp; AI Lead</h3></div>
+            <p>Predictive models and analytics products for retail and hospitality.</p>
+          </li>
+          <li>
+            <span class="experience-date">2012–2014</span>
+            <div><p class="experience-company">IGAC · Skaphe</p><h3>Software Engineer</h3></div>
+            <p>Java, JavaScript and PostgreSQL applications.</p>
+          </li>
+      </ol>
+    </section>
+
     <section id="research" class="section section--tinted">
       <div class="section-shell">
         <header class="section-heading">
           <div>
-            <p class="section-kicker">02 / Research</p>
-            <h2>Learning design &amp; institutional analytics</h2>
+            <p class="section-kicker">03 / Research</p>
+            <h2>Applied AI research</h2>
           </div>
           <div>
-            <p>I study relationships between course design, LMS use, student workload, and academic outcomes. More recently, I have explored how large language models can support the analysis of educational data.</p>
+            <p>At Universitat Pompeu Fabra, I study how people interpret educational data and how AI can support that process. My research includes institutional analytics, LLM-assisted interpretation, and the evaluation of human-centered tools.</p>
             <a href="https://orcid.org/0000-0003-1522-2362" target="_blank" rel="noopener noreferrer" class="text-link">ORCID 0000-0003-1522-2362 <span aria-hidden="true">↗</span></a>
           </div>
         </header>
+
+        <article class="applied-research">
+          <div>
+            <p class="case-study-meta">Responsible AI · Research in progress</p>
+            <h3>FACTRIA — interpreting bias with AI support</h3>
+          </div>
+          <p>I co-led a framework and LangGraph assistant to support university staff in interpreting potential bias in institutional analytics. The manuscript is under review.</p>
+        </article>
 
         <div class="research-focus" aria-label="Current research focus">
           <p class="research-focus-label">Current question</p>
@@ -194,9 +329,23 @@
         </div>
 
         <ol class="publications">
+          <li class="pub" data-year="2027">
+            <button class="pub-header" aria-expanded="false" aria-controls="pub-12-details">
+              <span class="pub-index">01</span>
+              <span class="pub-title">Genie Training the Wisher: Six-Dimension Task-Agnostic AI Coaching for Learning Transferable LLM Prompting Skills</span>
+              <span class="pub-venue">AIED 2026 · Springer</span>
+              <span class="pub-year">2027</span>
+              <span class="pub-toggle" aria-hidden="true"></span>
+            </button>
+            <div id="pub-12-details" class="pub-details" hidden>
+              <p class="pub-authors">Martinenghi, A., Guidotti, S., Donabauer, G., Koyuturk, C., Ortiz-Beltrán, A., Theophilou, E., Chimisso, R., Bink, M., Garzotto, F., Taibi, D., Ruskov, M., Kruschwitz, U., Hernández-Leo, D., &amp; Ognibene, D.</p>
+              <a href="https://doi.org/10.1007/978-3-032-29763-1_29" target="_blank" rel="noopener noreferrer" class="text-link">DOI <span aria-hidden="true">↗</span></a>
+            </div>
+          </li>
+
           <li class="pub" data-year="2026">
             <button class="pub-header" aria-expanded="false" aria-controls="pub-1-details">
-              <span class="pub-index">01</span>
+              <span class="pub-index">02</span>
               <span class="pub-title">Lightweight Institutional Analytics: A Construct-Oriented Workflow for Course-Level LMS Indicators</span>
               <span class="pub-venue">LASI Spain 2026 · CEUR Workshop Proceedings</span>
               <span class="pub-year">2026</span>
@@ -211,7 +360,7 @@
 
           <li class="pub" data-year="2025">
             <button class="pub-header" aria-expanded="false" aria-controls="pub-2-details">
-              <span class="pub-index">02</span>
+              <span class="pub-index">03</span>
               <span class="pub-title">The Interplay between Learning Design and Learning Analytics Indicators in Higher Education</span>
               <span class="pub-venue">Ph.D. Thesis · Universitat Pompeu Fabra</span>
               <span class="pub-year">2025</span>
@@ -225,7 +374,7 @@
 
           <li class="pub" data-year="2025">
             <button class="pub-header" aria-expanded="false" aria-controls="pub-3-details">
-              <span class="pub-index">03</span>
+              <span class="pub-index">04</span>
               <span class="pub-title">Exploring the Complex Analytics Interplay of LMS Design, Usage, Academic Outcomes, and Perceived Workload</span>
               <span class="pub-venue">Lecture Notes in Computer Science · Springer</span>
               <span class="pub-year">2025</span>
@@ -239,7 +388,7 @@
 
           <li class="pub" data-year="2025">
             <button class="pub-header" aria-expanded="false" aria-controls="pub-4-details">
-              <span class="pub-index">04</span>
+              <span class="pub-index">05</span>
               <span class="pub-title">Institutional, Academic, and Learning Analytics: A Bibliometric Study</span>
               <span class="pub-venue">IEEE ICALT 2025</span>
               <span class="pub-year">2025</span>
@@ -253,7 +402,7 @@
 
           <li class="pub" data-year="2025">
             <button class="pub-header" aria-expanded="false" aria-controls="pub-5-details">
-              <span class="pub-index">05</span>
+              <span class="pub-index">06</span>
               <span class="pub-title">Extracting Institutional Analytics Features from LMS Data: Towards Bridging LD Analytics and LA</span>
               <span class="pub-venue">LASI Spain · CEUR Workshop Proceedings</span>
               <span class="pub-year">2025</span>
@@ -267,7 +416,7 @@
 
           <li class="pub" data-year="2024">
             <button class="pub-header" aria-expanded="false" aria-controls="pub-6-details">
-              <span class="pub-index">06</span>
+              <span class="pub-index">07</span>
               <span class="pub-title" lang="es">Diseño pedagógico basado en gamificación en el aprendizaje de fundamentos básicos de programación</span>
               <span class="pub-venue">Universitat Pompeu Fabra</span>
               <span class="pub-year">2024</span>
@@ -281,7 +430,7 @@
 
           <li class="pub" data-year="2023">
             <button class="pub-header" aria-expanded="false" aria-controls="pub-7-details">
-              <span class="pub-index">07</span>
+              <span class="pub-index">08</span>
               <span class="pub-title">Surviving and Thriving: How Changes in Teaching Modalities Influenced Student Satisfaction</span>
               <span class="pub-venue">Australasian Journal of Educational Technology</span>
               <span class="pub-year">2023</span>
@@ -295,7 +444,7 @@
 
           <li class="pub" data-year="2023">
             <button class="pub-header" aria-expanded="false" aria-controls="pub-8-details">
-              <span class="pub-index">08</span>
+              <span class="pub-index">09</span>
               <span class="pub-title">Generative Pre-trained Transformers for Coding Text Data? An Analysis with Classroom Orchestration Data</span>
               <span class="pub-venue">Lecture Notes in Computer Science · Springer</span>
               <span class="pub-year">2023</span>
@@ -309,7 +458,7 @@
 
           <li class="pub" data-year="2020">
             <button class="pub-header" aria-expanded="false" aria-controls="pub-9-details">
-              <span class="pub-index">09</span>
+              <span class="pub-index">10</span>
               <span class="pub-title" lang="es">Diagnóstico y reestructuración pedagógica en la enseñanza de programación de computadores</span>
               <span class="pub-venue">Revista Interamericana de Investigación, Educación y Pedagogía</span>
               <span class="pub-year">2020</span>
@@ -323,7 +472,7 @@
 
           <li class="pub" data-year="2020">
             <button class="pub-header" aria-expanded="false" aria-controls="pub-10-details">
-              <span class="pub-index">10</span>
+              <span class="pub-index">11</span>
               <span class="pub-title" lang="es">Experiencias significativas de la implementación de la gamificación en los cursos de programación</span>
               <span class="pub-venue">Revista Educación en Ingeniería</span>
               <span class="pub-year">2020</span>
@@ -337,7 +486,7 @@
 
           <li class="pub" data-year="2019">
             <button class="pub-header" aria-expanded="false" aria-controls="pub-11-details">
-              <span class="pub-index">11</span>
+              <span class="pub-index">12</span>
               <span class="pub-title">Teaching Principles of Programming without ICT: Design of a Board Game</span>
               <span class="pub-venue">Interacción 2019 · ACM</span>
               <span class="pub-year">2019</span>
@@ -355,12 +504,12 @@
     <section id="about" class="section section-shell">
       <header class="section-heading">
         <div>
-          <p class="section-kicker">03 / About</p>
+          <p class="section-kicker">04 / About</p>
           <h2>Background</h2>
         </div>
         <div class="about-intro">
           <p>I’m from Bogotá and live in Barcelona. My work has moved between software engineering, data science, higher education, and learning design.</p>
-          <p>Eight years in industry taught me to build for real constraints and real users. Academia taught me to ask slower questions. I try to hold both habits together—and to treat technology as a form of service.</p>
+          <p>Software engineering taught me to build for real constraints and real users. Academia taught me to ask slower questions. I try to hold both habits together—and to treat technology as a form of service.</p>
         </div>
       </header>
 
@@ -379,7 +528,7 @@
           <h3>Practice</h3>
           <div class="practice-group">
             <p>Technical</p>
-            <div class="tag-list"><span>Data Science</span><span>Machine Learning</span><span>Python</span><span>SQL</span><span>AWS &amp; Azure</span><span>Data Pipelines</span><span>Visualization</span><span>Software Engineering</span></div>
+            <div class="tag-list"><span>Data Science</span><span>Machine Learning</span><span>Python</span><span>SQL</span><span>AWS &amp; Azure</span><span>Data Pipelines</span><span>Visualization</span><span>Software Engineering</span><span>PyMC</span><span>PyTorch</span><span>LangGraph</span><span>FastAPI</span><span>RAG</span><span>Docker</span></div>
           </div>
           <div class="practice-group">
             <p>Teaching &amp; research</p>
@@ -387,7 +536,7 @@
           </div>
           <div class="practice-group">
             <p>Languages</p>
-            <div class="tag-list"><span>Spanish · Native</span><span>English · C1</span><span>Catalan · B1</span></div>
+            <div class="tag-list"><span>Spanish · Native</span><span>English · C1</span><span>Catalan · A2 certified, B1 in progress</span></div>
           </div>
         </aside>
       </div>
@@ -407,7 +556,7 @@
       <div class="section-shell">
         <header class="section-heading">
           <div>
-            <p class="section-kicker">04 / Teaching</p>
+            <p class="section-kicker">05 / Teaching</p>
             <h2>Teaching &amp; community</h2>
           </div>
           <p>I have taught in universities, online courses, and open workshops. My classes often use games and practical challenges to make algorithms and machine learning easier to enter without simplifying the subject.</p>
@@ -444,15 +593,16 @@
     </section>
 
     <section id="contact" class="contact section-shell">
-      <p class="section-kicker">05 / Contact</p>
+      <p class="section-kicker">06 / Contact</p>
       <div class="contact-grid">
         <div>
           <h2>Get in touch</h2>
-          <p>If you are working on learning analytics, education, technology that serves people, or a problem that crosses disciplines, I would be glad to hear from you.</p>
+          <p>I’m interested in senior AI and machine learning engineering roles, and in research collaborations that bring rigorous evaluation into real products.</p>
         </div>
         <div class="contact-links">
           <a href="mailto:gnulion@gmail.com"><span>Email</span><strong>gnulion@gmail.com</strong><i aria-hidden="true">↗</i></a>
           <a href="https://www.linkedin.com/in/arielortiz" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><strong>in/arielortiz</strong><i aria-hidden="true">↗</i></a>
+          <a href="https://github.com/ludthor" target="_blank" rel="noopener noreferrer"><span>GitHub</span><strong>ludthor</strong><i aria-hidden="true">↗</i></a>
           <a href="https://orcid.org/0000-0003-1522-2362" target="_blank" rel="noopener noreferrer"><span>ORCID</span><strong>0000-0003-1522-2362</strong><i aria-hidden="true">↗</i></a>
         </div>
       </div>
@@ -463,7 +613,7 @@
     </section>
   </main>
 
-  <script type="module" src="js/alife/loader.js?v=20261210-1"></script>
-  <script type="module" src="js/main.js?v=20261210-1"></script>
+  <script type="module" src="js/alife/loader.js?v=20261210-2"></script>
+  <script type="module" src="js/main.js?v=20261213-1"></script>
 </body>
 </html>

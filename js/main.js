@@ -3,7 +3,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 // Mobile navigation
 const navToggle = document.querySelector('.nav-toggle');
 const nav = document.querySelector('.nav');
-const navLinks = [...document.querySelectorAll('.nav-link')];
+const navLinks = [...document.querySelectorAll('.wordmark, .nav-link')];
 const languageLinks = [...document.querySelectorAll('[data-language-link]')];
 let pendingSectionTarget = window.location.hash;
 let pendingSectionTimer;
@@ -48,6 +48,7 @@ navToggle?.addEventListener('click', () => {
 
 navLinks.forEach((link) => {
   link.addEventListener('click', () => {
+    window.clearTimeout(sectionHistoryTimer);
     pendingSectionTarget = link.getAttribute('href') || '';
     setLanguageLinkTargets(pendingSectionTarget);
     window.clearTimeout(pendingSectionTimer);
@@ -122,12 +123,15 @@ if ('IntersectionObserver' in window && trackedSections.length) {
 
     if (!visible) return;
     const visibleSectionTarget = `#${visible.target.id}`;
+    // Keep an initial visit to the homepage free of a redundant fragment.
+    const initialHero = visibleSectionTarget === '#hero' && !window.location.hash && !pendingSectionTarget;
     if (pendingSectionTarget === visibleSectionTarget) {
       window.clearTimeout(pendingSectionTimer);
       pendingSectionTarget = '';
     }
-    setLanguageLinkTargets(pendingSectionTarget || visibleSectionTarget);
-    if (!pendingSectionTarget) syncSectionHash(visibleSectionTarget);
+    setLanguageLinkTargets(initialHero ? '' : pendingSectionTarget || visibleSectionTarget);
+    if (initialHero) window.clearTimeout(sectionHistoryTimer);
+    else if (!pendingSectionTarget) syncSectionHash(visibleSectionTarget);
     navLinks.forEach((link) => {
       const active = link.getAttribute('href') === `#${visible.target.id}`;
       if (active) link.setAttribute('aria-current', 'true');

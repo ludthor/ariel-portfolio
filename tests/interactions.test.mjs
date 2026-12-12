@@ -46,14 +46,55 @@ test('mobile menu isolates the page, wraps focus both ways and restores focus on
   assert.equal(document.activeElement, toggle);
 });
 
-test('each locale starts without a visible hint and supplies both interaction modes', async () => {
+test('each locale supplies localized simulation controls and both interaction modes', async () => {
   for (const [file, hint] of [
     ['index.html', 'Press and drag to add cells.'],
     ['es/index.html', 'Pulsa y arrastra para añadir células.'],
     ['ca/index.html', 'Prem i arrossega per afegir cèl·lules.'],
   ]) {
     const html = await readFile(new URL('../' + file, import.meta.url), 'utf8');
+    assert.match(html, /id="alife-toggle"[^>]+data-pause="[^"]+" data-play="([^"]+)"[^>]*>\1<\/button>/);
     assert.match(html, /class="hero-art-note" data-move="[^"]+"/);
-    assert.ok(html.includes('data-draw="' + hint + '"></span>'));
+    assert.ok(html.includes('data-draw="' + hint + '" data-ready="'));
   }
+});
+
+test('returning home keeps language links on the hero while scrolling past Work', () => {
+  const sections = { '#hero': { id: 'hero' }, '#work': { id: 'work' } };
+  const makeLink = href => ({
+    getAttribute: () => href,
+    addEventListener(event, handler) { this[event] = handler; },
+    setAttribute(name, value) { this[name] = value; },
+    removeAttribute(name) { delete this[name]; },
+  });
+  const home = makeLink('#hero');
+  const work = makeLink('#work');
+  const language = makeLink('/ca/');
+  language.dataset = { basePath: '/ca/' };
+  const document = {
+    querySelector: key => sections[key],
+    querySelectorAll: key => key === '[data-language-link]' ? [language]
+      : [key.includes('.wordmark') && home, key.includes('.nav-link') && work].filter(Boolean),
+    getElementById: () => null,
+    addEventListener() {},
+  };
+  let intersect;
+  const observed = [];
+  class IntersectionObserver {
+    constructor(callback) { intersect = callback; }
+    observe(section) { observed.push(section); }
+  }
+  const window = {
+    location: { hash: '' }, IntersectionObserver, matchMedia: () => ({}),
+    addEventListener() {}, clearTimeout() {}, setTimeout() {},
+  };
+  vm.runInNewContext(script, { document, window, IntersectionObserver });
+  const show = hash => intersect([{ target: sections[hash], isIntersecting: true }]);
+  assert.ok(observed.includes(sections['#hero']));
+  home.click();
+  show('#work');
+  assert.equal(language.href, '/ca/#hero');
+  show('#hero');
+  assert.equal(work['aria-current'], undefined);
+  assert.equal(language.href, '/ca/#hero');
 });

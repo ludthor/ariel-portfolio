@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const testDirectory = dirname(fileURLToPath(import.meta.url));
 const sourceDirectory = join(testDirectory, '..');
-const newestPublication = {
+const lasiPublication = {
   title: 'Lightweight Institutional Analytics: A Construct-Oriented Workflow for Course-Level LMS Indicators',
   venue: 'LASI Spain 2026 · CEUR Workshop Proceedings',
   authors: 'Ortiz-Beltrán, A. &amp; Hernández-Leo, D.',
@@ -20,7 +20,7 @@ const expectations = {
     route: '/',
     ogLocale: 'en_US',
     headline: 'Make sense of data.<br>Care for what makes us human.',
-    nav: ['Work', 'Research', 'About', 'Teaching', 'Contact'],
+    nav: ['Work', 'Experience', 'Research', 'About', 'Teaching', 'Contact'],
   },
   es: {
     file: 'es/index.html',
@@ -28,7 +28,7 @@ const expectations = {
     ogLocale: 'es_ES',
     headline: 'Dar sentido a los datos.<br>Cuidar lo humano.',
     alifeLabel: 'data-running="ejecutando:" data-boids="simulación de boids" data-reaction-diffusion="reacción–difusión" data-game-of-life="juego de la vida"',
-    nav: ['Proyectos', 'Investigación', 'Sobre mí', 'Docencia', 'Contacto'],
+    nav: ['Proyectos', 'Experiencia', 'Investigación', 'Sobre mí', 'Docencia', 'Contacto'],
   },
   ca: {
     file: 'ca/index.html',
@@ -36,7 +36,7 @@ const expectations = {
     ogLocale: 'ca_ES',
     headline: 'Donar sentit a les dades.<br>Tenir cura d’allò humà.',
     alifeLabel: 'data-running="en execució:" data-boids="estol de boids" data-reaction-diffusion="reacció–difusió" data-game-of-life="joc de la vida"',
-    nav: ['Projectes', 'Recerca', 'Sobre mi', 'Docència', 'Contacte'],
+    nav: ['Projectes', 'Experiència', 'Recerca', 'Sobre mi', 'Docència', 'Contacte'],
   },
 };
 
@@ -106,10 +106,11 @@ test('localized pages preserve document structure and publication records', () =
   const englishIds = ids(pages.en);
   const englishTitles = publicationTitles(pages.en);
   const expectedDetailIds = Array.from({ length: 11 }, (_, index) => `pub-${index + 1}-details`);
-  const expectedIndexes = Array.from({ length: 11 }, (_, index) => String(index + 1).padStart(2, '0'));
+  expectedDetailIds.unshift('pub-12-details');
+  const expectedIndexes = Array.from({ length: 12 }, (_, index) => String(index + 1).padStart(2, '0'));
 
-  assert.equal(englishTitles.length, 11);
-  assert.equal(englishTitles[0], newestPublication.title);
+  assert.equal(englishTitles.length, 12);
+  assert.equal(englishTitles[1], lasiPublication.title);
 
   for (const locale of ['en', 'es', 'ca']) {
     assert.deepEqual(publicationControls(pages[locale]), expectedDetailIds, `${locale} changed disclosure controls`);
@@ -120,19 +121,19 @@ test('localized pages preserve document structure and publication records', () =
   for (const locale of ['es', 'ca']) {
     assert.deepEqual(ids(pages[locale]), englishIds, `${locale} changed document IDs`);
     assert.deepEqual(publicationTitles(pages[locale]), englishTitles, `${locale} changed publication titles`);
-    assert.equal(matches(pages[locale], /class="pub-title" lang="en"/g).length, 8);
+    assert.equal(matches(pages[locale], /class="pub-title" lang="en"/g).length, 9);
     assert.equal(matches(pages[locale], /class="pub-title" lang="es"/g).length, 3);
   }
 });
 
-test('the newest publication has verified 2026 metadata and links in every locale', () => {
+test('the LASI publication has verified 2026 metadata and links in every locale', () => {
   for (const [locale, page] of Object.entries(pages)) {
     assert.ok(page.includes('<li class="pub" data-year="2026">'), `${locale} is missing the 2026 publication`);
-    assert.ok(page.includes(newestPublication.title), `${locale} is missing the new publication title`);
-    assert.ok(page.includes(newestPublication.venue), `${locale} is missing the new publication venue`);
-    assert.ok(page.includes(newestPublication.authors), `${locale} is missing the new publication authors`);
-    assert.ok(page.includes(`href="${newestPublication.paperUrl}"`), `${locale} is missing the paper link`);
-    assert.ok(page.includes(`href="${newestPublication.venueUrl}"`), `${locale} is missing the venue link`);
+    assert.ok(page.includes(lasiPublication.title), `${locale} is missing the new publication title`);
+    assert.ok(page.includes(lasiPublication.venue), `${locale} is missing the new publication venue`);
+    assert.ok(page.includes(lasiPublication.authors), `${locale} is missing the new publication authors`);
+    assert.ok(page.includes(`href="${lasiPublication.paperUrl}"`), `${locale} is missing the paper link`);
+    assert.ok(page.includes(`href="${lasiPublication.venueUrl}"`), `${locale} is missing the venue link`);
     assert.ok(page.includes('aria-controls="pub-1-details"'), `${locale} is missing the disclosure control`);
     assert.ok(page.includes('<div id="pub-1-details" class="pub-details" hidden>'), `${locale} is missing the disclosure content`);
   }
@@ -146,8 +147,18 @@ test('the retired hero statement is absent from deployable pages', () => {
 
 test('localized pages use shared root assets', () => {
   for (const locale of ['es', 'ca']) {
-    assert.ok(pages[locale].includes('href="/css/style.css?v=i18n-20260902-1"'));
-    assert.ok(pages[locale].includes('src="/js/alife/loader.js?v=20261210-1"'));
-    assert.ok(pages[locale].includes('src="/js/main.js?v=20261210-1"'));
+    assert.ok(pages[locale].includes('href="/css/style.css?v=20261210-2"'));
+    assert.ok(pages[locale].includes('src="/js/alife/loader.js?v=20261210-2"'));
+    assert.ok(pages[locale].includes('src="/js/main.js?v=20261213-1"'));
+  }
+});
+
+test('House Edge dates use localized months in each experience section', () => {
+  for (const [locale, range] of Object.entries({
+    en: 'Nov 2025 – Feb 2026',
+    es: 'nov. 2025 – feb. 2026',
+    ca: 'nov. 2025 – febr. 2026',
+  })) {
+    assert.ok(pages[locale].includes(`class="experience-date">${range}</span>`), locale);
   }
 });
