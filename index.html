@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ariel Ortiz Beltrán — Senior AI &amp; Machine Learning Engineer</title>
-  <meta name="description" content="Senior AI and machine learning engineer with experience in predictive modeling, generative AI, cloud architecture, and applied research.">
-  <meta name="theme-color" content="#F5F7F1">
+  <title>Ariel Ortiz Beltrán — Senior AI Developer · Generative AI</title>
+  <meta name="description" content="Senior AI developer in Barcelona. 13 years in software engineering, including 7 in applied ML. Generative AI in production, RAG and agents with Python and LangGraph.">
+  <meta name="theme-color" content="#092f29">
   <link rel="canonical" href="https://portfolio.ludthor.es/">
   <link rel="alternate" hreflang="en" href="https://portfolio.ludthor.es/">
   <link rel="alternate" hreflang="es" href="https://portfolio.ludthor.es/es/">
   <link rel="alternate" hreflang="ca" href="https://portfolio.ludthor.es/ca/">
   <link rel="alternate" hreflang="x-default" href="https://portfolio.ludthor.es/">
-  <meta property="og:title" content="Ariel Ortiz Beltrán — Portfolio">
-  <meta property="og:description" content="Make sense of data. Care for what makes us human.">
+  <meta property="og:title" content="Ariel Ortiz Beltrán — Senior AI Developer · Generative AI">
+  <meta property="og:description" content="Senior AI developer in Barcelona. 13 years in software engineering, including 7 in applied ML. Generative AI in production, RAG and agents with Python and LangGraph.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://portfolio.ludthor.es/">
   <meta property="og:locale" content="en_US">
@@ -21,7 +21,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=Space+Grotesk:wght@400;500;600&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261210-2">
+  <link rel="stylesheet" href="css/style.css?v=20261213-7" media="screen">
+  <link rel="stylesheet" href="/css/cv.css" media="print">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
@@ -53,97 +54,92 @@
   </header>
 
   <main id="main">
-    <section id="hero" class="hero section-shell" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow">Applied AI · Software architecture</p>
-        <h1 id="hero-title">
-          <span class="hero-name">Ariel Ortiz Beltrán, Ph.D.</span>
-          <span class="hero-statement">Senior AI &amp; Machine Learning Engineer</span>
-        </h1>
-        <p class="hero-motto">Make sense of data.<br>Care for what makes us human.</p>
-        <p class="hero-intro">I design, build and evaluate AI systems, from predictive models and cloud ML pipelines to LLM applications and agentic workflows.</p>
-        <div class="hero-actions">
-          <a href="#work" class="button button--primary">Explore AI work</a>
-          <a href="https://github.com/ludthor" class="button button--outline" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-          <a href="mailto:gnulion@gmail.com" class="text-link">Email me <span aria-hidden="true">↗</span></a>
-        </div>
-        <dl class="hero-metrics">
-          <div><dt><span>13</span></dt><dd>Years in software engineering</dd></div>
-          <div><dt><span>7</span></dt><dd>Years in applied ML</dd></div>
-          <div><dt><span>Ph.D.</span></dt><dd>Information &amp; communication technologies</dd></div>
-        </dl>
-        <p class="hero-affiliation">Postdoctoral Researcher · Universitat Pompeu Fabra · Barcelona</p>
-      </div>
-
-      <figure class="hero-art" aria-labelledby="alife-title">
-        <div class="alife-header">
-          <div>
-            <h2 id="alife-title">Living systems</h2>
-            <p>Explore three systems that evolve from simple local rules.</p>
+    <section id="hero" class="hero" aria-labelledby="hero-title">
+      <canvas id="alife-bg" aria-hidden="true"></canvas>
+      <div class="section-shell hero-inner">
+        <div class="hero-copy">
+          <h1 id="hero-title">Ariel <span>Ortiz Beltrán</span><small>, Ph.D.</small></h1>
+          <p class="hero-statement">Senior AI Developer</p>
+          <p class="cv-intro">I have 13 years of software engineering experience, including seven in applied ML. I’ve led generative AI systems into production and now build agents with Python, FastAPI and LangGraph.</p>
+          <p class="hero-intro">I’ve spent 13 years building software, seven of them in machine learning. I’ve gone from designing and building an AutoML platform to leading the rollout of generative AI systems.</p>
+          <p class="hero-facts">PhD in Information and Communication Technologies · UPF</p>
+          <div class="hero-actions">
+            <a href="#work" class="button button--primary">View AI projects</a>
+            <a href="Ariel-Ortiz-Beltran.pdf" class="button button--outline" download>Download CV</a>
+            <a class="text-link" href="mailto:gnulion@gmail.com">Email me</a>
           </div>
-          <button id="alife-toggle" class="alife-toggle" type="button" data-pause="Pause" data-play="Play" aria-controls="alife-bg">Play</button>
         </div>
-        <div class="alife-field">
-          <canvas id="alife-bg" aria-hidden="true"></canvas>
-          <div class="hero-art-frame" aria-hidden="true"></div>
-        </div>
-        <figcaption class="alife-caption">
+        <div class="play-controls">
+          <p class="simulation-rule" data-ants="I love watching a path take shape as each ant leaves a trace for the next one." data-reinforcement="How many points per diamond would make the agent take the longest path?" data-boids="Each dot follows its neighbors. There’s no leader." data-reaction-diffusion="Two substances spread at different speeds and react where they meet." data-game-of-life="A blank cell comes to life when exactly three neighbors are alive."></p>
           <div class="alife-controls">
             <label for="alife-select">Simulation</label>
             <select id="alife-select">
-              <option value="boids">Boids flocking</option>
+              <option value="boids">Flock</option>
               <option value="reactionDiffusion">Reaction–diffusion</option>
               <option value="gameOfLife">Game of Life</option>
+              <option value="ants">Ant colony</option>
+              <option value="reinforcement">Reinforcement learning</option>
             </select>
+            <button id="alife-toggle" class="alife-toggle" type="button" data-pause="Pause" data-play="Play" aria-controls="alife-bg">Play</button>
+            <button class="stage-toggle" type="button" aria-expanded="false" aria-controls="alife-bg" data-close="Back to profile">Explore the background</button>
           </div>
+          <fieldset class="lab-controls" id="ants-tools" hidden>
+            <span class="trail-key" role="status" data-searching="Searching for food…" data-found="Shortest path found so far"></span>
+            <label>Pheromone half-life <output for="trail-time">4 s</output>
+              <input id="trail-time" type="range" min="1" max="12" value="4">
+            </label>
+            <button type="button" class="food">Move food</button>
+            <button type="button" class="barrier">Add barrier</button>
+            <button type="button" class="undo" disabled>Undo wall</button>
+            <button type="button" class="reset">Start over</button>
+          </fieldset>
+          <fieldset class="lab-controls" id="reinforcement-tools" hidden>
+            <label>Points per diamond <output for="reward">+0</output>
+              <input id="reward" type="range" min="0" max="6" step="1" value="0">
+            </label>
+            <span role="status" data-score="{steps} steps · {points} points" data-tie="It’s a tie. The agent takes the shorter path." data-one="One diamond is worth two extra steps." data-learning="Trying all three paths…" data-two="Two diamonds are worth six extra steps." data-direct="The shortest path earns the most."></span>
+            <button type="button" class="reset">Start over</button>
+          </fieldset>
           <span id="alife-label" role="status" data-running="running:" data-boids="boids flocking" data-reaction-diffusion="reaction–diffusion" data-game-of-life="game of life" data-paused="Paused" data-loading="Loading…" data-unavailable="The simulation could not start. Try again."></span>
-          <p class="hero-art-note" data-move="Move the pointer. The system responds." data-draw="Press and drag to add cells." data-ready="Choose a simulation and press Play.">Choose a simulation and press Play.</p>
-        </figcaption>
-      </figure>
+          <p class="hero-art-note" data-move="Move through the flock and watch the nearest dots change direction." data-pattern="Try adding a spot. Watch the pattern grow around it." data-ants="Tap to move food. Drag to draw a wall, then tap it to remove it." data-reinforcement="The star is worth 20 points. Each step costs one. The agent tries all three paths and learns which earns the most." data-draw="Press and drag to add cells." data-ready="Choose a simulation and press Play.">Choose a simulation and press Play.</p>
+          <p class="alife-origin">These experiments go back to my time with the ALIFE research group at Universidad Nacional de Colombia.</p>
+        </div>
+      </div>
     </section>
 
     <section id="work" class="section section-shell">
-      <header class="section-heading">
+      <header class="work-heading">
         <div>
-          <p class="section-kicker">01 / Work</p>
-          <h2>Selected AI work</h2>
+          <h2>Generative AI projects</h2>
         </div>
-        <p>Commercial systems, independent engineering projects and applied research across the ML lifecycle.</p>
+        <a class="text-link" href="https://github.com/ludthor" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       </header>
 
       <div class="featured-work">
-        <article class="featured-case featured-case--primary">
-          <div class="featured-copy">
-            <p class="case-study-meta">House Edge · Lead ML Engineer · 2025–26 · Contract</p>
-            <h3>Bayesian marketing mix and GenAI recommendations</h3>
-            <p>I designed and deployed a marketing mix modeling pipeline on AWS. Weekly Bayesian inference informed budget optimization, and a LangGraph workflow turned model results into recommendations for client teams.</p>
-            <p>I also owned sampling optimization, monitoring, structured logging and end-to-end tests.</p>
-            <div class="tag-list" aria-label="Technologies">
-              <span>PyMC</span><span>NumPyro / JAX</span><span>AWS</span><span>LangGraph</span>
-            </div>
-          </div>
-          <div class="workflow-panel">
-            <h4>System workflow</h4>
-            <ol class="workflow">
-              <li><strong>Historical marketing data</strong></li>
-              <li><strong>Bayesian inference</strong><span>PyMC · NumPyro</span></li>
-              <li><strong>Budget optimization</strong></li>
-              <li><strong>LLM-assisted recommendations</strong><span>LangGraph · OpenAI API</span></li>
-            </ol>
-          </div>
+        <article class="featured-case" id="house-edge">
+          <p class="case-study-meta">House Edge · Lead ML Engineer · 2025–26 · Contract</p>
+          <h3>Taking ML and GenAI into production</h3>
+          <p>I led development and deployment, including the tests we ran before release and monitoring once the systems were live.</p>
         </article>
-        <article class="featured-case">
-          <p class="case-study-meta">Independent project · 2025–26</p>
-          <h3>Multi-tenant agentic RAG</h3>
-          <p>A FastAPI and LangGraph prototype combining hybrid retrieval, tool use, tenant-scoped access and telemetry. I am refining its evaluation and testing.</p>
-          <div class="tag-list" aria-label="Technologies"><span>FastAPI</span><span>LangGraph</span><span>BM25 + RRF</span></div>
-          <a class="text-link" href="https://github.com/ludthor/AgenticRAG" target="_blank" rel="noopener noreferrer">View source code <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="featured-case">
+        <article class="featured-case" id="switch-ai">
           <p class="case-study-meta">Switch AI · Client project</p>
-          <h3>Conversational AI over WhatsApp</h3>
-          <p>I designed a Spanish-language assistant for a public-sector client using retrieval-augmented generation, a vector database and a WhatsApp integration.</p>
-          <div class="tag-list" aria-label="Technologies"><span>Node.js</span><span>Firebase</span><span>RAG</span></div>
+          <h3>Document retrieval for conversational AI</h3>
+          <p>I designed a Spanish-language assistant that retrieves relevant passages from documents before answering questions on WhatsApp (RAG).</p>
+        </article>
+        <article class="featured-case featured-case--primary" id="agenticrag">
+          <div class="featured-copy">
+            <p class="case-study-meta">Independent project · 2025–26</p>
+            <h3>AgenticRAG</h3>
+            <p>I’m building an assistant that several organizations can share. A document might contain exactly the right answer and still be off limits to the person asking.</p>
+            <a class="text-link" href="https://github.com/ludthor/AgenticRAG" target="_blank" rel="noopener noreferrer">View source code <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="engineering">
+            <h4>Which documents can the agent read?</h4>
+            <p>I use FastAPI and LangGraph to combine keyword and semantic search with tool calls. Each organization has its own access scope.</p>
+            <p>I’m working on how to trace an answer back to the passages the agent used and check the user’s permissions for each one.</p>
+            <a class="text-link story-link" href="#factria">A LangGraph assistant at UPF →</a>
+            <div class="tag-list" aria-label="Technologies"><span>FastAPI</span><span>LangGraph</span><span>BM25 + RRF</span></div>
+          </div>
         </article>
       </div>
 
@@ -152,101 +148,85 @@
         <div class="tool-projects">
           <article>
             <h4>ML Design Studio</h4>
-            <p>An interactive workspace for designing, reviewing and exporting machine-learning project blueprints.</p>
+            <p>Students in ELISAVA’s Master in Human Interaction and AI tested ML Design Studio. The tool lets you design, review and export plans for machine learning projects.</p>
             <a class="text-link" href="https://github.com/ludthor/ml-design-studio" target="_blank" rel="noopener noreferrer">View source code <span aria-hidden="true">↗</span></a>
           </article>
           <article>
             <h4>Science Tutor LoRA</h4>
-            <p>An ongoing experiment in LoRA adaptation of a small language model for science questions. Data audit and baseline preparation are in progress.</p>
+            <p>I’m building a science tutor around a small language model. I plan to use LoRA to fine-tune how it answers science questions.</p>
             <a class="text-link" href="https://github.com/ludthor/science-tutor-lora" target="_blank" rel="noopener noreferrer">View source code <span aria-hidden="true">↗</span></a>
           </article>
         </div>
       </div>
 
-      <h3 class="project-group-title earlier-title">Earlier ML and data projects</h3>
-      <div class="case-studies">
-        <article class="case-study">
-          <div class="case-study-heading">
-            <p class="case-study-meta">Product architecture · Grupo Bernier</p>
-            <h3>AnniQ — AutoML platform</h3>
-          </div>
-          <div class="case-study-copy">
-            <p>I designed AnniQ’s automated workflow for comparing forecasting models. A retail team could upload its historical data and request a forecast without writing code. A detailed report and dashboard showed the estimates and how much uncertainty surrounded them.</p>
-            <dl class="case-study-facts">
-              <div><dt>Role</dt><dd>Architect &amp; Tech Lead</dd></div>
-              <div><dt>Focus</dt><dd>End-to-end ML workflows</dd></div>
-              <div><dt>Stack</dt><dd>Python · Cloud · AutoML</dd></div>
-            </dl>
-          </div>
-        </article>
-
-        <article class="case-study">
-          <div class="case-study-heading">
-            <p class="case-study-meta">Computer vision · Ecopetrol</p>
-            <h3>Submarine pipeline inspection</h3>
-          </div>
-          <div class="case-study-copy">
-            <p>Our team built a system to detect anomalies in underwater pipeline footage in real time. I labeled examples by hand, tested and evaluated the neural network architecture over several iterations, and helped integrate the YOLO object detector.</p>
-            <p class="outcome"><span aria-hidden="true">★</span> Our team won first place · Innovate 2019</p>
-          </div>
-        </article>
-
-        <article class="case-study">
-          <div class="case-study-heading">
-            <p class="case-study-meta">ML product architecture · DataKnow</p>
-            <h3>DAKI — AutoML experimentation platform</h3>
-          </div>
-          <div class="case-study-copy">
-            <p>I designed the architecture of DAKI and built its first production version end to end, including a Python web application and machine-learning models.</p>
-          </div>
-        </article>
-
-        <article class="case-study">
-          <div class="case-study-heading">
-            <p class="case-study-meta">Data architecture · DataKnow</p>
-            <h3>Cloud data architectures</h3>
-          </div>
-          <div class="case-study-copy">
-            <p>At DataKnow, I designed analytics and forecasting architectures on AWS and Azure, covering ETL, data modeling, deployment, and maintenance.</p>
-            <div class="tag-list" aria-label="Technologies">
-              <span>AWS</span><span>Azure</span><span>ETL</span><span>Forecasting</span>
+      <details class="archive">
+        <summary>Earlier ML and data projects <span>(5)</span></summary>
+        <div class="case-studies">
+          <article class="case-study">
+            <div class="case-study-heading">
+              <p class="case-study-meta">Product architecture · Grupo Bernier</p>
+              <h3>AnniQ — AutoML platform</h3>
             </div>
-          </div>
-        </article>
+            <div class="case-study-copy">
+              <p>I designed AnniQ’s automated workflow for comparing forecasting models. A retail team could upload its historical data and request a forecast without writing code. A detailed report and dashboard showed the estimates and how much uncertainty surrounded them.</p>
+              <dl class="case-study-facts">
+                <div><dt>Role</dt><dd>Architect &amp; Tech Lead</dd></div>
+                <div><dt>Focus</dt><dd>End-to-end ML workflows</dd></div>
+                <div><dt>Stack</dt><dd>Python · Cloud · AutoML</dd></div>
+              </dl>
+            </div>
+          </article>
 
-        <article class="case-study">
-          <div class="case-study-heading">
-            <p class="case-study-meta">Guest analytics · Movich Hotels</p>
-            <h3>Guest analytics for Movich Hotels</h3>
-          </div>
-          <div class="case-study-copy">
-            <p>At Grupo Bernier, I built machine-learning models and Tableau dashboards to analyze booking behavior for one of Colombia’s largest hotel chains.</p>
-          </div>
-        </article>
-      </div>
-    </section>
+          <article class="case-study">
+            <div class="case-study-heading">
+              <p class="case-study-meta">Computer vision · Ecopetrol</p>
+              <h3>Submarine pipeline inspection</h3>
+            </div>
+            <div class="case-study-copy">
+              <p>Our team built a system to detect anomalies in underwater pipeline footage in real time. I labeled examples by hand, tested and evaluated the neural network architecture over several iterations, and helped integrate the YOLO object detector.</p>
+              <p class="outcome"><span aria-hidden="true">★</span> Our team won first place · Innovate 2019</p>
+            </div>
+          </article>
 
-    <section class="principles" aria-label="Technical capabilities">
-      <div class="section-shell principles-grid">
-        <article>
-          <h2>Applied ML</h2>
-          <p>Forecasting, Bayesian modeling, computer vision and model evaluation.</p>
-        </article>
-        <article>
-          <h2>Generative AI</h2>
-          <p>LLM applications, hybrid retrieval, tools, agents and evaluation.</p>
-        </article>
-        <article>
-          <h2>Systems engineering</h2>
-          <p>Cloud architecture, data pipelines, APIs, deployment and operational reliability.</p>
-        </article>
-      </div>
+          <article class="case-study">
+            <div class="case-study-heading">
+              <p class="case-study-meta">ML product architecture · DataKnow</p>
+              <h3>DAKI — AutoML experimentation platform</h3>
+            </div>
+            <div class="case-study-copy">
+              <p>I designed the architecture of DAKI and built its first production version end to end, including a Python web application and machine-learning models.</p>
+            </div>
+          </article>
+
+          <article class="case-study">
+            <div class="case-study-heading">
+              <p class="case-study-meta">Data architecture · DataKnow</p>
+              <h3>Cloud data architectures</h3>
+            </div>
+            <div class="case-study-copy">
+              <p>At DataKnow, I designed analytics and forecasting architectures on AWS and Azure, covering ETL, data modeling, deployment, and maintenance.</p>
+              <div class="tag-list" aria-label="Technologies">
+                <span>AWS</span><span>Azure</span><span>ETL</span><span>Forecasting</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="case-study">
+            <div class="case-study-heading">
+              <p class="case-study-meta">Guest analytics · Movich Hotels</p>
+              <h3>Guest analytics for Movich Hotels</h3>
+            </div>
+            <div class="case-study-copy">
+              <p>At Grupo Bernier, I built machine-learning models and Tableau dashboards to analyze booking behavior for one of Colombia’s largest hotel chains.</p>
+            </div>
+          </article>
+        </div>
+      </details>
     </section>
 
     <section id="experience" class="section section-shell">
       <header class="section-heading">
-        <div><p class="section-kicker">02 / Experience</p><h2>Professional experience</h2></div>
-        <p>My work spans industry and university research, with experience leading technical decisions and building systems for real users.</p>
+        <div><h2>Professional experience</h2></div>
       </header>
       <ol class="experience-list">
           <li>
@@ -261,18 +241,18 @@
           </li>
           <li>
             <span class="experience-date">Nov 2025 – Feb 2026</span>
-            <div><p class="experience-company">House Edge</p><h3>Lead Machine Learning Engineer (contract)</h3></div>
-            <p>Bayesian marketing mix modeling and ML/GenAI deployment on AWS.</p>
+            <div><p class="experience-company"><a href="#house-edge">House Edge</a></p><h3>Lead Machine Learning Engineer (contract)</h3></div>
+            <p>Engineering and deployment of ML and generative AI systems.</p>
           </li>
           <li>
             <span class="experience-date">2019–2024</span>
-            <div><p class="experience-company">Switch AI</p><h3>Technology lead &amp; applied AI developer (part-time)</h3></div>
+            <div><p class="experience-company"><a href="#switch-ai">Switch AI</a></p><h3>Technology lead &amp; applied AI developer (part-time)</h3></div>
             <p>Conversational AI, computer vision and environmental monitoring products.</p>
           </li>
           <li>
             <span class="experience-date">2020–2021</span>
             <div><p class="experience-company">DataKnow</p><h3>Senior Machine Learning Engineer</h3></div>
-            <p>AutoML experimentation, demand forecasting and cloud data architecture.</p>
+            <p>I designed DAKI’s architecture and built its first production version, including the Python web app and ML models.</p>
           </li>
           <li>
             <span class="experience-date">2019–2020</span>
@@ -291,21 +271,20 @@
       <div class="section-shell">
         <header class="section-heading">
           <div>
-            <p class="section-kicker">03 / Research</p>
-            <h2>Applied AI research</h2>
+            <h2>What I can learn from a course log</h2>
           </div>
           <div>
-            <p>At Universitat Pompeu Fabra, I study how people interpret educational data and how AI can support that process. My research includes institutional analytics, LLM-assisted interpretation, and the evaluation of human-centered tools.</p>
+            <p>Two courses can look alike in the activity logs even when their teachers planned quite different classes. At Universitat Pompeu Fabra I study what we can infer about the teaching from those records.</p>
             <a href="https://orcid.org/0000-0003-1522-2362" target="_blank" rel="noopener noreferrer" class="text-link">ORCID 0000-0003-1522-2362 <span aria-hidden="true">↗</span></a>
           </div>
         </header>
 
-        <article class="applied-research">
+        <article class="applied-research" id="factria">
           <div>
             <p class="case-study-meta">Responsible AI · Research in progress</p>
             <h3>FACTRIA — interpreting bias with AI support</h3>
           </div>
-          <p>I co-led a framework and LangGraph assistant to support university staff in interpreting potential bias in institutional analytics. The manuscript is under review.</p>
+          <p>I co-led the development of a framework and a LangGraph assistant to help university staff examine potential bias in institutional data. The manuscript is under review.</p>
         </article>
 
         <div class="research-focus" aria-label="Current research focus">
@@ -323,199 +302,205 @@
           </div>
         </div>
 
-        <div class="publication-heading">
-          <h3>Publications</h3>
-          <p>Open an entry for authors and links.</p>
-        </div>
+        <details class="archive">
+          <summary>All publications <span>(12)</span></summary>
+          <div class="publication-heading">
+            <h3>Publications</h3>
+            <p>Open an entry for authors and links.</p>
+          </div>
 
-        <ol class="publications">
-          <li class="pub" data-year="2027">
-            <button class="pub-header" aria-expanded="false" aria-controls="pub-12-details">
-              <span class="pub-index">01</span>
-              <span class="pub-title">Genie Training the Wisher: Six-Dimension Task-Agnostic AI Coaching for Learning Transferable LLM Prompting Skills</span>
-              <span class="pub-venue">AIED 2026 · Springer</span>
-              <span class="pub-year">2027</span>
-              <span class="pub-toggle" aria-hidden="true"></span>
-            </button>
-            <div id="pub-12-details" class="pub-details" hidden>
-              <p class="pub-authors">Martinenghi, A., Guidotti, S., Donabauer, G., Koyuturk, C., Ortiz-Beltrán, A., Theophilou, E., Chimisso, R., Bink, M., Garzotto, F., Taibi, D., Ruskov, M., Kruschwitz, U., Hernández-Leo, D., &amp; Ognibene, D.</p>
-              <a href="https://doi.org/10.1007/978-3-032-29763-1_29" target="_blank" rel="noopener noreferrer" class="text-link">DOI <span aria-hidden="true">↗</span></a>
-            </div>
-          </li>
+          <ol class="publications">
+            <li class="pub" data-year="2027">
+              <button class="pub-header" aria-expanded="false" aria-controls="pub-12-details">
+                <span class="pub-index">01</span>
+                <span class="pub-title">Genie Training the Wisher: Six-Dimension Task-Agnostic AI Coaching for Learning Transferable LLM Prompting Skills</span>
+                <span class="pub-venue">AIED 2026 · Springer</span>
+                <span class="pub-year">2027</span>
+                <span class="pub-toggle" aria-hidden="true"></span>
+              </button>
+              <div id="pub-12-details" class="pub-details" hidden>
+                <p class="pub-authors">Martinenghi, A., Guidotti, S., Donabauer, G., Koyuturk, C., Ortiz-Beltrán, A., Theophilou, E., Chimisso, R., Bink, M., Garzotto, F., Taibi, D., Ruskov, M., Kruschwitz, U., Hernández-Leo, D., &amp; Ognibene, D.</p>
+                <a href="https://doi.org/10.1007/978-3-032-29763-1_29" target="_blank" rel="noopener noreferrer" class="text-link">DOI <span aria-hidden="true">↗</span></a>
+              </div>
+            </li>
 
-          <li class="pub" data-year="2026">
-            <button class="pub-header" aria-expanded="false" aria-controls="pub-1-details">
-              <span class="pub-index">02</span>
-              <span class="pub-title">Lightweight Institutional Analytics: A Construct-Oriented Workflow for Course-Level LMS Indicators</span>
-              <span class="pub-venue">LASI Spain 2026 · CEUR Workshop Proceedings</span>
-              <span class="pub-year">2026</span>
-              <span class="pub-toggle" aria-hidden="true"></span>
-            </button>
-            <div id="pub-1-details" class="pub-details" hidden>
-              <p class="pub-authors">Ortiz-Beltrán, A. &amp; Hernández-Leo, D.</p>
-              <a href="https://ceur-ws.org/Vol-4235/paper7.pdf" target="_blank" rel="noopener noreferrer" class="text-link">Paper <span aria-hidden="true">↗</span></a>
-              <a href="https://lasi26.snola.es/" target="_blank" rel="noopener noreferrer" class="text-link">LASI Spain 2026 <span aria-hidden="true">↗</span></a>
-            </div>
-          </li>
+            <li class="pub" data-year="2026">
+              <button class="pub-header" aria-expanded="false" aria-controls="pub-1-details">
+                <span class="pub-index">02</span>
+                <span class="pub-title">Lightweight Institutional Analytics: A Construct-Oriented Workflow for Course-Level LMS Indicators</span>
+                <span class="pub-venue">LASI Spain 2026 · CEUR Workshop Proceedings</span>
+                <span class="pub-year">2026</span>
+                <span class="pub-toggle" aria-hidden="true"></span>
+              </button>
+              <div id="pub-1-details" class="pub-details" hidden>
+                <p class="pub-authors">Ortiz-Beltrán, A. &amp; Hernández-Leo, D.</p>
+                <a href="https://ceur-ws.org/Vol-4235/paper7.pdf" target="_blank" rel="noopener noreferrer" class="text-link">Paper <span aria-hidden="true">↗</span></a>
+                <a href="https://lasi26.snola.es/" target="_blank" rel="noopener noreferrer" class="text-link">LASI Spain 2026 <span aria-hidden="true">↗</span></a>
+              </div>
+            </li>
 
-          <li class="pub" data-year="2025">
-            <button class="pub-header" aria-expanded="false" aria-controls="pub-2-details">
-              <span class="pub-index">03</span>
-              <span class="pub-title">The Interplay between Learning Design and Learning Analytics Indicators in Higher Education</span>
-              <span class="pub-venue">Ph.D. Thesis · Universitat Pompeu Fabra</span>
-              <span class="pub-year">2025</span>
-              <span class="pub-toggle" aria-hidden="true"></span>
-            </button>
-            <div id="pub-2-details" class="pub-details" hidden>
-              <p class="pub-authors">Ortiz-Beltrán, Ariel</p>
-              <a href="https://hdl.handle.net/10803/695430" target="_blank" rel="noopener noreferrer" class="text-link">View thesis <span aria-hidden="true">↗</span></a>
-            </div>
-          </li>
+            <li class="pub" data-year="2025">
+              <button class="pub-header" aria-expanded="false" aria-controls="pub-2-details">
+                <span class="pub-index">03</span>
+                <span class="pub-title">The Interplay between Learning Design and Learning Analytics Indicators in Higher Education</span>
+                <span class="pub-venue">Ph.D. Thesis · Universitat Pompeu Fabra</span>
+                <span class="pub-year">2025</span>
+                <span class="pub-toggle" aria-hidden="true"></span>
+              </button>
+              <div id="pub-2-details" class="pub-details" hidden>
+                <p class="pub-authors">Ortiz-Beltrán, Ariel</p>
+                <a href="https://hdl.handle.net/10803/695430" target="_blank" rel="noopener noreferrer" class="text-link">View thesis <span aria-hidden="true">↗</span></a>
+              </div>
+            </li>
 
-          <li class="pub" data-year="2025">
-            <button class="pub-header" aria-expanded="false" aria-controls="pub-3-details">
-              <span class="pub-index">04</span>
-              <span class="pub-title">Exploring the Complex Analytics Interplay of LMS Design, Usage, Academic Outcomes, and Perceived Workload</span>
-              <span class="pub-venue">Lecture Notes in Computer Science · Springer</span>
-              <span class="pub-year">2025</span>
-              <span class="pub-toggle" aria-hidden="true"></span>
-            </button>
-            <div id="pub-3-details" class="pub-details" hidden>
-              <p class="pub-authors">Ortiz-Beltrán, A., Marques, F., &amp; Hernández-Leo, D.</p>
-              <a href="https://doi.org/10.1007/978-3-032-03873-9_26" target="_blank" rel="noopener noreferrer" class="text-link">DOI <span aria-hidden="true">↗</span></a>
-            </div>
-          </li>
+            <li class="pub" data-year="2025">
+              <button class="pub-header" aria-expanded="false" aria-controls="pub-3-details">
+                <span class="pub-index">04</span>
+                <span class="pub-title">Exploring the Complex Analytics Interplay of LMS Design, Usage, Academic Outcomes, and Perceived Workload</span>
+                <span class="pub-venue">Lecture Notes in Computer Science · Springer</span>
+                <span class="pub-year">2025</span>
+                <span class="pub-toggle" aria-hidden="true"></span>
+              </button>
+              <div id="pub-3-details" class="pub-details" hidden>
+                <p class="pub-authors">Ortiz-Beltrán, A., Marques, F., &amp; Hernández-Leo, D.</p>
+                <a href="https://doi.org/10.1007/978-3-032-03873-9_26" target="_blank" rel="noopener noreferrer" class="text-link">DOI <span aria-hidden="true">↗</span></a>
+              </div>
+            </li>
 
-          <li class="pub" data-year="2025">
-            <button class="pub-header" aria-expanded="false" aria-controls="pub-4-details">
-              <span class="pub-index">05</span>
-              <span class="pub-title">Institutional, Academic, and Learning Analytics: A Bibliometric Study</span>
-              <span class="pub-venue">IEEE ICALT 2025</span>
-              <span class="pub-year">2025</span>
-              <span class="pub-toggle" aria-hidden="true"></span>
-            </button>
-            <div id="pub-4-details" class="pub-details" hidden>
-              <p class="pub-authors">Marques, F., Ortiz-Beltrán, A., Hernández-Leo, D., &amp; Castillo, C.</p>
-              <a href="https://doi.org/10.1109/ICALT64023.2025.00043" target="_blank" rel="noopener noreferrer" class="text-link">DOI <span aria-hidden="true">↗</span></a>
-            </div>
-          </li>
+            <li class="pub" data-year="2025">
+              <button class="pub-header" aria-expanded="false" aria-controls="pub-4-details">
+                <span class="pub-index">05</span>
+                <span class="pub-title">Institutional, Academic, and Learning Analytics: A Bibliometric Study</span>
+                <span class="pub-venue">IEEE ICALT 2025</span>
+                <span class="pub-year">2025</span>
+                <span class="pub-toggle" aria-hidden="true"></span>
+              </button>
+              <div id="pub-4-details" class="pub-details" hidden>
+                <p class="pub-authors">Marques, F., Ortiz-Beltrán, A., Hernández-Leo, D., &amp; Castillo, C.</p>
+                <a href="https://doi.org/10.1109/ICALT64023.2025.00043" target="_blank" rel="noopener noreferrer" class="text-link">DOI <span aria-hidden="true">↗</span></a>
+              </div>
+            </li>
 
-          <li class="pub" data-year="2025">
-            <button class="pub-header" aria-expanded="false" aria-controls="pub-5-details">
-              <span class="pub-index">06</span>
-              <span class="pub-title">Extracting Institutional Analytics Features from LMS Data: Towards Bridging LD Analytics and LA</span>
-              <span class="pub-venue">LASI Spain · CEUR Workshop Proceedings</span>
-              <span class="pub-year">2025</span>
-              <span class="pub-toggle" aria-hidden="true"></span>
-            </button>
-            <div id="pub-5-details" class="pub-details" hidden>
-              <p class="pub-authors">Ortiz-Beltrán, A. &amp; Hernández-Leo, D.</p>
-              <a href="https://ceur-ws.org/Vol-4148/Paper2.pdf" target="_blank" rel="noopener noreferrer" class="text-link">Paper <span aria-hidden="true">↗</span></a>
-            </div>
-          </li>
+            <li class="pub" data-year="2025">
+              <button class="pub-header" aria-expanded="false" aria-controls="pub-5-details">
+                <span class="pub-index">06</span>
+                <span class="pub-title">Extracting Institutional Analytics Features from LMS Data: Towards Bridging LD Analytics and LA</span>
+                <span class="pub-venue">LASI Spain · CEUR Workshop Proceedings</span>
+                <span class="pub-year">2025</span>
+                <span class="pub-toggle" aria-hidden="true"></span>
+              </button>
+              <div id="pub-5-details" class="pub-details" hidden>
+                <p class="pub-authors">Ortiz-Beltrán, A. &amp; Hernández-Leo, D.</p>
+                <a href="https://ceur-ws.org/Vol-4148/Paper2.pdf" target="_blank" rel="noopener noreferrer" class="text-link">Paper <span aria-hidden="true">↗</span></a>
+              </div>
+            </li>
 
-          <li class="pub" data-year="2024">
-            <button class="pub-header" aria-expanded="false" aria-controls="pub-6-details">
-              <span class="pub-index">07</span>
-              <span class="pub-title" lang="es">Diseño pedagógico basado en gamificación en el aprendizaje de fundamentos básicos de programación</span>
-              <span class="pub-venue">Universitat Pompeu Fabra</span>
-              <span class="pub-year">2024</span>
-              <span class="pub-toggle" aria-hidden="true"></span>
-            </button>
-            <div id="pub-6-details" class="pub-details" hidden>
-              <p class="pub-authors">Santos Rodríguez, P. &amp; Ortiz Beltrán, A.</p>
-              <a href="https://hdl.handle.net/10230/70405" target="_blank" rel="noopener noreferrer" class="text-link">View <span aria-hidden="true">↗</span></a>
-            </div>
-          </li>
+            <li class="pub" data-year="2024">
+              <button class="pub-header" aria-expanded="false" aria-controls="pub-6-details">
+                <span class="pub-index">07</span>
+                <span class="pub-title" lang="es">Diseño pedagógico basado en gamificación en el aprendizaje de fundamentos básicos de programación</span>
+                <span class="pub-venue">Universitat Pompeu Fabra</span>
+                <span class="pub-year">2024</span>
+                <span class="pub-toggle" aria-hidden="true"></span>
+              </button>
+              <div id="pub-6-details" class="pub-details" hidden>
+                <p class="pub-authors">Santos Rodríguez, P. &amp; Ortiz Beltrán, A.</p>
+                <a href="https://hdl.handle.net/10230/70405" target="_blank" rel="noopener noreferrer" class="text-link">View <span aria-hidden="true">↗</span></a>
+              </div>
+            </li>
 
-          <li class="pub" data-year="2023">
-            <button class="pub-header" aria-expanded="false" aria-controls="pub-7-details">
-              <span class="pub-index">08</span>
-              <span class="pub-title">Surviving and Thriving: How Changes in Teaching Modalities Influenced Student Satisfaction</span>
-              <span class="pub-venue">Australasian Journal of Educational Technology</span>
-              <span class="pub-year">2023</span>
-              <span class="pub-toggle" aria-hidden="true"></span>
-            </button>
-            <div id="pub-7-details" class="pub-details" hidden>
-              <p class="pub-authors">Ortiz Beltrán, A., Hernandez-Leo, D., &amp; Amarasinghe, I.</p>
-              <a href="https://doi.org/10.14742/ajet.8958" target="_blank" rel="noopener noreferrer" class="text-link">DOI <span aria-hidden="true">↗</span></a>
-            </div>
-          </li>
+            <li class="pub" data-year="2023">
+              <button class="pub-header" aria-expanded="false" aria-controls="pub-7-details">
+                <span class="pub-index">08</span>
+                <span class="pub-title">Surviving and Thriving: How Changes in Teaching Modalities Influenced Student Satisfaction</span>
+                <span class="pub-venue">Australasian Journal of Educational Technology</span>
+                <span class="pub-year">2023</span>
+                <span class="pub-toggle" aria-hidden="true"></span>
+              </button>
+              <div id="pub-7-details" class="pub-details" hidden>
+                <p class="pub-authors">Ortiz Beltrán, A., Hernandez-Leo, D., &amp; Amarasinghe, I.</p>
+                <a href="https://doi.org/10.14742/ajet.8958" target="_blank" rel="noopener noreferrer" class="text-link">DOI <span aria-hidden="true">↗</span></a>
+              </div>
+            </li>
 
-          <li class="pub" data-year="2023">
-            <button class="pub-header" aria-expanded="false" aria-controls="pub-8-details">
-              <span class="pub-index">09</span>
-              <span class="pub-title">Generative Pre-trained Transformers for Coding Text Data? An Analysis with Classroom Orchestration Data</span>
-              <span class="pub-venue">Lecture Notes in Computer Science · Springer</span>
-              <span class="pub-year">2023</span>
-              <span class="pub-toggle" aria-hidden="true"></span>
-            </button>
-            <div id="pub-8-details" class="pub-details" hidden>
-              <p class="pub-authors">Amarasinghe, I., Marques, F., Ortiz-Beltrán, A., &amp; Hernández-Leo, D.</p>
-              <a href="https://doi.org/10.1007/978-3-031-42682-7_3" target="_blank" rel="noopener noreferrer" class="text-link">DOI <span aria-hidden="true">↗</span></a>
-            </div>
-          </li>
+            <li class="pub" data-year="2023">
+              <button class="pub-header" aria-expanded="false" aria-controls="pub-8-details">
+                <span class="pub-index">09</span>
+                <span class="pub-title">Generative Pre-trained Transformers for Coding Text Data? An Analysis with Classroom Orchestration Data</span>
+                <span class="pub-venue">Lecture Notes in Computer Science · Springer</span>
+                <span class="pub-year">2023</span>
+                <span class="pub-toggle" aria-hidden="true"></span>
+              </button>
+              <div id="pub-8-details" class="pub-details" hidden>
+                <p class="pub-authors">Amarasinghe, I., Marques, F., Ortiz-Beltrán, A., &amp; Hernández-Leo, D.</p>
+                <a href="https://doi.org/10.1007/978-3-031-42682-7_3" target="_blank" rel="noopener noreferrer" class="text-link">DOI <span aria-hidden="true">↗</span></a>
+              </div>
+            </li>
 
-          <li class="pub" data-year="2020">
-            <button class="pub-header" aria-expanded="false" aria-controls="pub-9-details">
-              <span class="pub-index">10</span>
-              <span class="pub-title" lang="es">Diagnóstico y reestructuración pedagógica en la enseñanza de programación de computadores</span>
-              <span class="pub-venue">Revista Interamericana de Investigación, Educación y Pedagogía</span>
-              <span class="pub-year">2020</span>
-              <span class="pub-toggle" aria-hidden="true"></span>
-            </button>
-            <div id="pub-9-details" class="pub-details" hidden>
-              <p class="pub-authors">Ramírez Prada, P.C., Ortiz Beltrán, A.O., &amp; Lobo Quintero, R.A.</p>
-              <a href="https://doi.org/10.15332/25005421.6000" target="_blank" rel="noopener noreferrer" class="text-link">DOI <span aria-hidden="true">↗</span></a>
-            </div>
-          </li>
+            <li class="pub" data-year="2020">
+              <button class="pub-header" aria-expanded="false" aria-controls="pub-9-details">
+                <span class="pub-index">10</span>
+                <span class="pub-title" lang="es">Diagnóstico y reestructuración pedagógica en la enseñanza de programación de computadores</span>
+                <span class="pub-venue">Revista Interamericana de Investigación, Educación y Pedagogía</span>
+                <span class="pub-year">2020</span>
+                <span class="pub-toggle" aria-hidden="true"></span>
+              </button>
+              <div id="pub-9-details" class="pub-details" hidden>
+                <p class="pub-authors">Ramírez Prada, P.C., Ortiz Beltrán, A.O., &amp; Lobo Quintero, R.A.</p>
+                <a href="https://doi.org/10.15332/25005421.6000" target="_blank" rel="noopener noreferrer" class="text-link">DOI <span aria-hidden="true">↗</span></a>
+              </div>
+            </li>
 
-          <li class="pub" data-year="2020">
-            <button class="pub-header" aria-expanded="false" aria-controls="pub-10-details">
-              <span class="pub-index">11</span>
-              <span class="pub-title" lang="es">Experiencias significativas de la implementación de la gamificación en los cursos de programación</span>
-              <span class="pub-venue">Revista Educación en Ingeniería</span>
-              <span class="pub-year">2020</span>
-              <span class="pub-toggle" aria-hidden="true"></span>
-            </button>
-            <div id="pub-10-details" class="pub-details" hidden>
-              <p class="pub-authors">Ramírez, P., Ortiz-Beltran, A., &amp; Lobo-Quintero, R.</p>
-              <a href="https://doi.org/10.26507/REI.V15N29.1031" target="_blank" rel="noopener noreferrer" class="text-link">DOI <span aria-hidden="true">↗</span></a>
-            </div>
-          </li>
+            <li class="pub" data-year="2020">
+              <button class="pub-header" aria-expanded="false" aria-controls="pub-10-details">
+                <span class="pub-index">11</span>
+                <span class="pub-title" lang="es">Experiencias significativas de la implementación de la gamificación en los cursos de programación</span>
+                <span class="pub-venue">Revista Educación en Ingeniería</span>
+                <span class="pub-year">2020</span>
+                <span class="pub-toggle" aria-hidden="true"></span>
+              </button>
+              <div id="pub-10-details" class="pub-details" hidden>
+                <p class="pub-authors">Ramírez, P., Ortiz-Beltran, A., &amp; Lobo-Quintero, R.</p>
+                <a href="https://doi.org/10.26507/REI.V15N29.1031" target="_blank" rel="noopener noreferrer" class="text-link">DOI <span aria-hidden="true">↗</span></a>
+              </div>
+            </li>
 
-          <li class="pub" data-year="2019">
-            <button class="pub-header" aria-expanded="false" aria-controls="pub-11-details">
-              <span class="pub-index">12</span>
-              <span class="pub-title">Teaching Principles of Programming without ICT: Design of a Board Game</span>
-              <span class="pub-venue">Interacción 2019 · ACM</span>
-              <span class="pub-year">2019</span>
-              <span class="pub-toggle" aria-hidden="true"></span>
-            </button>
-            <div id="pub-11-details" class="pub-details" hidden>
-              <p class="pub-authors">Espinosa C., M.A., Uribe O., N.A., Sarmiento, R.E., Casanova, P.E., &amp; Ortiz-Beltrán, A.</p>
-              <a href="https://doi.org/10.1145/3335595.3335627" target="_blank" rel="noopener noreferrer" class="text-link">DOI <span aria-hidden="true">↗</span></a>
-            </div>
-          </li>
-        </ol>
+            <li class="pub" data-year="2019">
+              <button class="pub-header" aria-expanded="false" aria-controls="pub-11-details">
+                <span class="pub-index">12</span>
+                <span class="pub-title">Teaching Principles of Programming without ICT: Design of a Board Game</span>
+                <span class="pub-venue">Interacción 2019 · ACM</span>
+                <span class="pub-year">2019</span>
+                <span class="pub-toggle" aria-hidden="true"></span>
+              </button>
+              <div id="pub-11-details" class="pub-details" hidden>
+                <p class="pub-authors">Espinosa C., M.A., Uribe O., N.A., Sarmiento, R.E., Casanova, P.E., &amp; Ortiz-Beltrán, A.</p>
+                <a href="https://doi.org/10.1145/3335595.3335627" target="_blank" rel="noopener noreferrer" class="text-link">DOI <span aria-hidden="true">↗</span></a>
+              </div>
+            </li>
+          </ol>
+        </details>
       </div>
     </section>
 
     <section id="about" class="section section-shell">
       <header class="section-heading">
-        <div>
-          <p class="section-kicker">04 / About</p>
-          <h2>Background</h2>
-        </div>
         <div class="about-intro">
-          <p>I’m from Bogotá and live in Barcelona. My work has moved between software engineering, data science, higher education, and learning design.</p>
-          <p>Software engineering taught me to build for real constraints and real users. Academia taught me to ask slower questions. I try to hold both habits together—and to treat technology as a form of service.</p>
+          <h2>From Bogotá to Barcelona</h2>
+          <p>I’m from Bogotá. As a kid, I always wanted to know what was new in science and technology. I still do.</p>
+          <p>I studied systems engineering at the Universidad Nacional de Colombia. I’ve always loved how much you can learn just by playing around with something. That’s a big part of why I chose a master’s in multimedia and serious games in Barcelona, with a scholarship from Fundación Carolina.</p>
+        </div>
+        <div class="about-perspective">
+          <p>Before I got into artificial intelligence, I was fascinated by artificial life. That’s where the flock on this page comes from.</p>
+          <button type="button" class="text-link about-explore" aria-controls="alife-bg" aria-expanded="false">Play with the simulations</button>
+          <p class="about-expression">For me, technology is a way to express yourself.</p>
+          <p>I worry that AI could widen the gaps between people who have access to these tools and those who don’t. I want to help people who haven’t had that chance learn to use these tools to create something of their own.</p>
         </div>
       </header>
 
       <div class="about-grid">
         <div class="timeline">
-          <h3>Formation</h3>
+          <h3>Education</h3>
           <ol>
             <li><span>2025</span><div><strong>Ph.D. in Information and Communication Technologies</strong><p>Universitat Pompeu Fabra</p></div></li>
             <li><span>2020</span><div><strong>Deep Learning Specialization &amp; DS4A</strong><p>Deeplearning.AI · Correlation One &amp; MinTIC Colombia</p></div></li>
@@ -556,10 +541,12 @@
       <div class="section-shell">
         <header class="section-heading">
           <div>
-            <p class="section-kicker">05 / Teaching</p>
-            <h2>Teaching &amp; community</h2>
+            <h2>In my classroom</h2>
           </div>
-          <p>I have taught in universities, online courses, and open workshops. My classes often use games and practical challenges to make algorithms and machine learning easier to enter without simplifying the subject.</p>
+          <div class="classroom">
+            <p>I’m curious to see what people make when they learn to use a new tool. At ELISAVA, I worked with design students as they built their own neural network prototypes. Here’s a simpler example of how I teach programming, using a board and a single piece.</p>
+            <a href="#play" class="text-link">Try the exercise</a>
+          </div>
         </header>
 
         <div class="teaching-layout">
@@ -592,12 +579,30 @@
       </div>
     </section>
 
+    <section class="lesson" id="play" aria-labelledby="lesson-title">
+      <div class="section-shell lesson-layout">
+        <div>
+          <h2 id="lesson-title">Programming without a computer</h2>
+          <p>Which way is right after the first turn? It depends on where the piece is facing. I made this puzzle to explain how a loop works, drawing on the board game design we published in 2019.</p>
+          <a class="text-link" href="https://doi.org/10.1145/3335595.3335627" target="_blank" rel="noopener noreferrer">Read our paper <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="puzzle">
+          <h3 id="challenge">Where will the piece land?</h3>
+          <p id="instructions">Start at <span id="origin">A1</span> facing right. Move <span id="steps">2</span> squares and turn right. Do this <span id="turns">3</span> times in total.</p>
+          <div class="board" role="group" aria-labelledby="challenge" aria-describedby="instructions"></div>
+          <p class="feedback" aria-live="polite" data-retry="After the first turn the piece faces down from" data-path="The path" data-win="You got it!">Choose the final square.</p>
+          <button type="button" class="reveal">Show the path</button>
+          <button type="button" class="again" hidden>Another round</button>
+        </div>
+      </div>
+    </section>
+
     <section id="contact" class="contact section-shell">
-      <p class="section-kicker">06 / Contact</p>
+
       <div class="contact-grid">
         <div>
           <h2>Get in touch</h2>
-          <p>I’m interested in senior AI and machine learning engineering roles, and in research collaborations that bring rigorous evaluation into real products.</p>
+          <p>If you’d like to talk about a project or ask me about my work, send me a note.</p>
         </div>
         <div class="contact-links">
           <a href="mailto:gnulion@gmail.com"><span>Email</span><strong>gnulion@gmail.com</strong><i aria-hidden="true">↗</i></a>
@@ -607,13 +612,14 @@
         </div>
       </div>
       <footer class="site-footer">
-        <p>Barcelona · Open to in-person and remote collaboration</p>
+        <p>Barcelona</p>
         <p>Built with curiosity and a few living algorithms.</p>
       </footer>
     </section>
   </main>
 
-  <script type="module" src="js/alife/loader.js?v=20261210-2"></script>
-  <script type="module" src="js/main.js?v=20261213-1"></script>
+  <script type="module" src="js/alife/loader.js?v=20261213-7"></script>
+  <script type="module" src="/js/lesson.js"></script>
+  <script type="module" src="js/main.js?v=20261213-6"></script>
 </body>
 </html>

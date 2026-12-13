@@ -6,7 +6,7 @@ test('reduced motion waits for Play, switching keeps one animation loop, and Pau
   const motion = Object.assign(new EventTarget(), { matches: true });
   const toggle = Object.assign(new EventTarget(), { dataset: { play: 'Play', pause: 'Pause' } });
   const select = Object.assign(new EventTarget(), { options: Array(3), value: 'boids' });
-  const note = { dataset: { ready: 'Ready', move: 'Move', draw: 'Draw' } };
+  const note = { dataset: { ready: 'Ready', move: 'Move', pattern: 'Seed', draw: 'Draw' } };
   const label = { dataset: { running: 'Running', paused: 'Paused' } };
   let paints = 0;
   const context = {
@@ -21,9 +21,16 @@ test('reduced motion waits for Play, switching keeps one animation loop, and Pau
   const elements = { 'alife-bg': canvas, 'alife-toggle': toggle, 'alife-select': select, 'alife-label': label };
   const frames = new Map();
   let id = 0;
+  let intersection;
+  class IntersectionObserver {
+    constructor(callback) { intersection = callback; }
+    observe(target) { assert.equal(target, canvas); }
+  }
+  const inView = isIntersecting => intersection([{ isIntersecting }]);
   const globals = {
-    document: { getElementById: key => elements[key], querySelector: () => note },
-    window: Object.assign(new EventTarget(), { matchMedia: () => motion }),
+    IntersectionObserver,
+    document: { getElementById: key => elements[key], querySelector: key => key === '.hero-art-note' ? note : null },
+    window: Object.assign(new EventTarget(), { matchMedia: () => motion, IntersectionObserver }),
     requestAnimationFrame(fn) { frames.set(++id, fn); return id; },
     cancelAnimationFrame(key) { frames.delete(key); },
   };
@@ -39,7 +46,11 @@ test('reduced motion waits for Play, switching keeps one animation loop, and Pau
     select.dispatchEvent(new Event('change'));
     for (let i = 0; i < 200 && !frames.size; i++) await setTimeout(5);
     assert.equal(frames.size, 1, key);
-    assert.equal(note.textContent, key === 'gameOfLife' ? 'Draw' : 'Move');
+    assert.equal(note.textContent, { boids: 'Move', reactionDiffusion: 'Seed', gameOfLife: 'Draw' }[key]);
+    inView(false);
+    assert.equal(frames.size, 0);
+    inView(true);
+    assert.equal(frames.size, 1);
     const before = paints;
     const [[handle, draw]] = frames;
     frames.delete(handle);
@@ -48,6 +59,9 @@ test('reduced motion waits for Play, switching keeps one animation loop, and Pau
     click();
     assert.equal(frames.size, 0);
     assert.equal(label.textContent, 'Paused');
+    inView(false);
+    inView(true);
+    assert.equal(frames.size, 0, 'returning to the hero respects manual pause');
     click();
     assert.equal(frames.size, 1);
   }

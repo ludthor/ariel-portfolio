@@ -110,8 +110,8 @@ const SEED_SETS = [
 ];
 
 function createGrid() {
-  gw = Math.floor(w / CELL_PX);
-  gh = Math.floor(h / CELL_PX);
+  gw = Math.max(1, Math.floor(w / CELL_PX));
+  gh = Math.max(1, Math.floor(h / CELL_PX));
   canvas.width = gw;
   canvas.height = gh;
   grid = new Uint8Array(gw * gh);
@@ -159,10 +159,10 @@ function render() {
   for (let i = 0; i < gw * gh; i++) {
     const alive = grid[i];
     const pi = i * 4;
-    // Green-tinted living cells for solarpunk palette
-    data[pi]     = alive ? 35  : 0;  // R
-    data[pi + 1] = alive ? 138 : 0;  // G  (#2D8A4E = 45,138,78)
-    data[pi + 2] = alive ? 70  : 0;  // B
+
+    data[pi]     = alive ? 115 : 0;
+    data[pi + 1] = alive ? 216 : 0;
+    data[pi + 2] = alive ? 255 : 0;
     data[pi + 3] = alive ? 220 : 0;  // A
   }
   ctx.putImageData(imgData, 0, 0);

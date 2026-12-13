@@ -98,3 +98,26 @@ test('returning home keeps language links on the hero while scrolling past Work'
   assert.equal(work['aria-current'], undefined);
   assert.equal(language.href, '/ca/#hero');
 });
+
+test('the hero Work link participates in language destination tracking', () => {
+  const handlers = {};
+  const work = {
+    getAttribute: () => '#work',
+    addEventListener(event, handler) { handlers[event] = handler; },
+  };
+  const language = {
+    dataset: { basePath: '/es/' },
+    setAttribute(name, value) { this[name] = value; },
+    addEventListener() {},
+  };
+  const document = {
+    querySelector: () => null,
+    querySelectorAll: selector => selector === '[data-language-link]' ? [language]
+      : selector.includes('.hero-actions') ? [work] : [],
+    addEventListener() {}, getElementById() {},
+  };
+  const window = { location: { hash: '' }, matchMedia: () => ({}), clearTimeout() {}, setTimeout() {}, addEventListener() {} };
+  vm.runInNewContext(script, { document, window });
+  handlers.click();
+  assert.equal(language.href, '/es/#work');
+});

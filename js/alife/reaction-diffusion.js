@@ -55,8 +55,8 @@ function seedCircle(cx, cy, r) {
 }
 
 function createGrids() {
-  gw = GRID;
-  gh = Math.round(GRID * (h / w));
+  gw = Math.max(1, Math.round(GRID * Math.min(1, w / h)));
+  gh = Math.max(1, Math.round(GRID * Math.min(1, h / w)));
   canvas.width  = gw;
   canvas.height = gh;
   const size = gw * gh;
@@ -123,16 +123,12 @@ function render() {
   const d = imgData.data;
   for (let i = 0; i < gw * gh; i++) {
     const b = gridB[i];
-    // Green ramp: B concentration → colour on the bright background
-    // Container canvas at 0.18 opacity — render pattern vs background here
-    const t = Math.min(b * 2.8, 1.0);           // stretch low-B contrast
-    const t2 = t * t;                            // ease-in curve
+    const t = Math.min(b * 2.8, 1);
     const pi = i << 2;
-    // Pattern cells: accent green.  Empty cells: page background tone.
-    d[pi]     = 248 - (203 * t2) | 0;           // R  248→45
-    d[pi + 1] = 250 - (112 * t2) | 0;           // G  250→138
-    d[pi + 2] = 247 - (177 * t2) | 0;           // B  247→70
-    d[pi + 3] = 255;                              // A — fully opaque
+    d[pi] = 9 + 244 * t;
+    d[pi + 1] = 47 + 114 * t * t;
+    d[pi + 2] = 41 + 82 * t;
+    d[pi + 3] = 255;
   }
   ctx.putImageData(imgData, 0, 0);
 }
@@ -149,6 +145,7 @@ function onPointer(e) {
   const rect = canvas.getBoundingClientRect();
   mouse.gx = ((e.clientX - rect.left) / rect.width) * gw;
   mouse.gy = ((e.clientY - rect.top) / rect.height) * gh;
+  if (e.type === 'pointerdown') seedCircle(Math.floor(mouse.gx), Math.floor(mouse.gy), 5);
 }
 
 function onPointerLeave() {
@@ -180,6 +177,7 @@ export function init(c, context) {
   for (let i = 0; i < WARMUP; i++) step();
 
   canvas.style.pointerEvents = 'auto';
+  canvas.addEventListener('pointerdown', onPointer);
   canvas.addEventListener('pointermove', onPointer);
   canvas.addEventListener('pointerleave', onPointerLeave);
   window.addEventListener('resize', onResize);
@@ -199,6 +197,7 @@ export function resume() {
 
 export function destroy() {
   pause();
+  canvas.removeEventListener('pointerdown', onPointer);
   canvas.removeEventListener('pointermove', onPointer);
   canvas.removeEventListener('pointerleave', onPointerLeave);
   window.removeEventListener('resize', onResize);

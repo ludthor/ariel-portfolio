@@ -1,5 +1,3 @@
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
 // Mobile navigation
 const navToggle = document.querySelector('.nav-toggle');
 const nav = document.querySelector('.nav');
@@ -46,11 +44,13 @@ navToggle?.addEventListener('click', () => {
   setNav(navToggle.getAttribute('aria-expanded') !== 'true');
 });
 
-navLinks.forEach((link) => {
+const sectionLinks = [...navLinks, ...document.querySelectorAll('.hero-actions a[href^="#"], .experience-company a, .story-link, .classroom a[href="#play"]')];
+sectionLinks.forEach((link) => {
   link.addEventListener('click', () => {
     window.clearTimeout(sectionHistoryTimer);
     pendingSectionTarget = link.getAttribute('href') || '';
     setLanguageLinkTargets(pendingSectionTarget);
+    markSection(pendingSectionTarget);
     window.clearTimeout(pendingSectionTimer);
     pendingSectionTimer = window.setTimeout(() => {
       pendingSectionTarget = '';
@@ -108,14 +108,26 @@ document.querySelectorAll('.pub-header').forEach((button) => {
   });
 });
 
+function sectionFor(target) {
+  if (target === '#factria') return '#research';
+  return ['#agenticrag', '#house-edge', '#switch-ai'].includes(target) ? '#work' : target;
+}
+
+function markSection(target) {
+  navLinks.forEach((link) => {
+    if (link.getAttribute('href') === (target === '#play' ? '#teaching' : sectionFor(target))) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  });
+}
+
 // Keep the current section visible in navigation.
 const trackedSections = navLinks
   .map((link) => document.querySelector(link.getAttribute('href')))
-  .filter(Boolean);
+  .concat(document.getElementById('play')).filter(Boolean);
 
 if ('IntersectionObserver' in window && trackedSections.length) {
   const sectionObserver = new IntersectionObserver((entries) => {
-    if (nav?.classList.contains('is-open')) return;
+    if (nav?.classList.contains('is-open') || document.querySelector('.hero.playing')) return;
 
     const visible = entries
       .filter((entry) => entry.isIntersecting)
@@ -125,33 +137,20 @@ if ('IntersectionObserver' in window && trackedSections.length) {
     const visibleSectionTarget = `#${visible.target.id}`;
     // Keep an initial visit to the homepage free of a redundant fragment.
     const initialHero = visibleSectionTarget === '#hero' && !window.location.hash && !pendingSectionTarget;
-    if (pendingSectionTarget === visibleSectionTarget) {
+    const destination = pendingSectionTarget || window.location.hash;
+    const target = sectionFor(destination) === visibleSectionTarget ? destination : visibleSectionTarget;
+    if (pendingSectionTarget === target) {
       window.clearTimeout(pendingSectionTimer);
       pendingSectionTarget = '';
     }
-    setLanguageLinkTargets(initialHero ? '' : pendingSectionTarget || visibleSectionTarget);
+    setLanguageLinkTargets(initialHero ? '' : pendingSectionTarget || target);
     if (initialHero) window.clearTimeout(sectionHistoryTimer);
-    else if (!pendingSectionTarget) syncSectionHash(visibleSectionTarget);
-    navLinks.forEach((link) => {
-      const active = link.getAttribute('href') === `#${visible.target.id}`;
-      if (active) link.setAttribute('aria-current', 'true');
-      else link.removeAttribute('aria-current');
-    });
+    else if (!pendingSectionTarget) syncSectionHash(target);
+    markSection(pendingSectionTarget || target);
   }, {
     rootMargin: '-20% 0px -65% 0px',
-    threshold: [0, 0.15, 0.4],
+    threshold: 0,
   });
 
   trackedSections.forEach((section) => sectionObserver.observe(section));
-}
-
-// Fade the living field as the hero leaves the viewport.
-const alifeBg = document.getElementById('alife-bg');
-const hero = document.getElementById('hero');
-
-if (alifeBg && hero && !reducedMotion.matches) {
-  window.addEventListener('scroll', () => {
-    const progress = Math.min(window.scrollY / Math.max(hero.offsetHeight * 0.8, 1), 1);
-    alifeBg.style.opacity = String(0.7 - progress * 0.45);
-  }, { passive: true });
 }

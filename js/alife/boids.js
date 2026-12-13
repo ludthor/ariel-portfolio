@@ -4,24 +4,26 @@
  * Cursor gently repels nearby boids.
  */
 
-const BOID_COUNT_DESKTOP = 80;
-const BOID_COUNT_MOBILE = 40;
+const BOID_COUNT_DESKTOP = 190;
+const BOID_COUNT_MOBILE = 75;
 const MAX_SPEED = 1.4;
 const PERCEPTION = 100;
 const CURSOR_RADIUS = 140;
 const CURSOR_FORCE = 0.5;
-const CONNECT_DIST = 70;
+const CONNECT_DIST = 88;
 
 let canvas, ctx, boids, w, h, dpr, mouse, raf;
 
 class Boid {
   constructor() {
-    this.x = Math.random() * w;
+    this.x = (Math.random() < .6 ? .5 + Math.random() * .5 : Math.random()) * w;
     this.y = Math.random() * h;
     const angle = Math.random() * Math.PI * 2;
     const speed = 0.3 + Math.random() * 0.5;
     this.vx = Math.cos(angle) * speed;
     this.vy = Math.sin(angle) * speed;
+    this.color = ['#ffc674', '#ff8164', '#71f9cc', '#fff0d6'][Math.floor(Math.random() * 4)];
+    this.tail = [];
   }
 
   update(flock) {
@@ -75,9 +77,12 @@ class Boid {
       this.vy = (this.vy / speed) * MAX_SPEED;
     }
 
+    this.tail.unshift([this.x, this.y]);
+    if (this.tail.length > 32) this.tail.pop();
     this.x += this.vx;
     this.y += this.vy;
 
+    if (this.x < 0 || this.x > w || this.y < 0 || this.y > h) this.tail.length = 0;
     // Wrap edges
     if (this.x < 0) this.x += w;
     if (this.x > w) this.x -= w;
@@ -100,8 +105,8 @@ function draw() {
       const dy = boids[i].y - boids[j].y;
       const d = Math.sqrt(dx * dx + dy * dy);
       if (d < CONNECT_DIST) {
-        const alpha = (1 - d / CONNECT_DIST) * 0.35;
-        ctx.strokeStyle = `rgba(45, 138, 78, ${alpha})`;
+        const alpha = (1 - d / CONNECT_DIST) * 0.5;
+        ctx.strokeStyle = `rgba(134, 232, 198, ${alpha})`;
         ctx.lineWidth = 1 * dpr;
         ctx.beginPath();
         ctx.moveTo(boids[i].x * dpr, boids[i].y * dpr);
@@ -111,12 +116,20 @@ function draw() {
     }
   }
 
-  // Draw boid particles
-  ctx.fillStyle = 'rgba(45, 138, 78, 0.9)';
-  for (let i = 0; i < boids.length; i++) {
-    const b = boids[i];
+  // A short wake makes the change in direction visible.
+  for (const b of boids) {
+    ctx.strokeStyle = ctx.fillStyle = b.color;
+    ctx.lineWidth = 1.5 * dpr;
+    ctx.globalAlpha = .45;
     ctx.beginPath();
-    ctx.arc(b.x * dpr, b.y * dpr, 4 * dpr, 0, Math.PI * 2);
+    ctx.moveTo(b.x * dpr, b.y * dpr);
+    for (let i = 0; i < b.tail.length; i += 3) {
+      ctx.lineTo(b.tail[i][0] * dpr, b.tail[i][1] * dpr);
+    }
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+    ctx.beginPath();
+    ctx.arc(b.x * dpr, b.y * dpr, 3 * dpr, 0, Math.PI * 2);
     ctx.fill();
   }
 
@@ -136,6 +149,7 @@ export function init(c, context) {
   for (let i = 0; i < count; i++) boids.push(new Boid());
 
   canvas.style.pointerEvents = 'auto';
+  canvas.addEventListener('pointerdown', onPointer);
   canvas.addEventListener('pointermove', onPointer);
   canvas.addEventListener('pointerleave', onPointerLeave);
   window.addEventListener('resize', resize);
@@ -150,8 +164,14 @@ function onPointer(e) {
 }
 
 function resize() {
+  const oldWidth = w, oldHeight = h;
   w = Math.max(canvas.clientWidth, 1);
   h = Math.max(canvas.clientHeight, 1);
+  for (const b of boids || []) {
+    b.x *= w / oldWidth;
+    b.y *= h / oldHeight;
+    b.tail.length = 0;
+  }
   canvas.width = w * dpr;
   canvas.height = h * dpr;
 }
@@ -173,6 +193,7 @@ export function resume() {
 
 export function destroy() {
   pause();
+  canvas.removeEventListener('pointerdown', onPointer);
   canvas.removeEventListener('pointermove', onPointer);
   canvas.removeEventListener('pointerleave', onPointerLeave);
   window.removeEventListener('resize', resize);
