@@ -40,7 +40,7 @@ async function update() {
   hero?.classList.toggle('has-lab', !!controls);
   for (const lab of labs) {
     lab.hidden = lab !== controls;
-    lab.disabled = !playing;
+    lab.disabled = lab.hidden || !playing || !active;
   }
   if (rule) rule.textContent = rule.dataset[key];
   toggle.textContent = playing ? toggle.dataset.pause : toggle.dataset.play;
@@ -64,6 +64,7 @@ async function update() {
       active = module;
       active.init(canvas, context, controls);
       if (!visible) active.pause();
+      if (controls) controls.disabled = false;
     } catch (error) {
       if (request !== revision) return;
       active?.destroy();

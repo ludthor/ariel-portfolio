@@ -529,7 +529,7 @@ async function build() {
     }
 
     output = replaceRequired(output, 'href="css/style.css?v=20261213-7"', 'href="/css/style.css?v=20261213-7"', locale);
-    output = replaceRequired(output, 'src="js/alife/loader.js?v=20261213-7"', 'src="/js/alife/loader.js?v=20261213-7"', locale);
+    output = replaceRequired(output, 'src="js/alife/loader.js?v=20261214-1"', 'src="/js/alife/loader.js?v=20261214-1"', locale);
     output = replaceRequired(output, 'src="js/main.js?v=20261213-6"', 'src="/js/main.js?v=20261213-6"', locale);
 
     const outputDirectory = join(sourceDirectory, locale);

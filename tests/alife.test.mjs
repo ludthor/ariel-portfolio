@@ -18,7 +18,8 @@ test('reduced motion waits for Play, switching keeps one animation loop, and Pau
   const canvas = Object.assign(new EventTarget(), {
     clientWidth: 240, clientHeight: 180, style: {}, getContext: () => context,
   });
-  const elements = { 'alife-bg': canvas, 'alife-toggle': toggle, 'alife-select': select, 'alife-label': label };
+  const ants = {};
+  const elements = { 'alife-bg': canvas, 'alife-toggle': toggle, 'alife-select': select, 'alife-label': label, 'ants-tools': ants };
   const frames = new Map();
   let id = 0;
   let intersection;
@@ -65,6 +66,13 @@ test('reduced motion waits for Play, switching keeps one animation loop, and Pau
     click();
     assert.equal(frames.size, 1);
   }
+  select.value = 'ants';
+  select.dispatchEvent(new Event('change'));
+  const disabledWhileLoading = ants.disabled;
+  // Pausing before the import resolves must also cancel initialization.
   motion.dispatchEvent(new Event('change'));
+  assert.equal(ants.hidden, false);
+  assert.equal(disabledWhileLoading, true, 'the first click must wait for the experiment to load');
+  assert.equal(ants.disabled, true);
   assert.equal(frames.size, 0);
 });
